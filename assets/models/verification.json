@@ -1,0 +1,68 @@
+{
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "tensorrt": "10.16.1.11",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "sm": [
+    12,
+    0
+  ],
+  "cuda_matmul": 85344.0,
+  "engines": {
+    "yolo26n.engine": {
+      "checkpoint_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+      "engine_sha256": "174899bc3362bb03cdfb4017add15e212e07fc99f14d052367d83b248787fcd7",
+      "precision": "FP16 builder flag; FP32 I/O with per-layer formats in inspector",
+      "output_shapes_by_batch": {
+        "1": {
+          "output0": [
+            1,
+            300,
+            6
+          ]
+        },
+        "2": {
+          "output0": [
+            2,
+            300,
+            6
+          ]
+        },
+        "3": {
+          "output0": [
+            3,
+            300,
+            6
+          ]
+        },
+        "4": {
+          "output0": [
+            4,
+            300,
+            6
+          ]
+        }
+      }
+    },
+    "yolo26n-seg.engine": {
+      "checkpoint_sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+      "engine_sha256": "ed5602cbcba86dc105a490062f50c300cdac903778a1c5c38494d0480606d1ff",
+      "precision": "FP16 builder flag; FP32 I/O with per-layer formats in inspector",
+      "output_shapes_by_batch": {
+        "1": {
+          "output0": [
+            1,
+            300,
+            38
+          ],
+          "output1": [
+            1,
+            32,
+            160,
+            160
+          ]
+        }
+      }
+    }
+  }
+}

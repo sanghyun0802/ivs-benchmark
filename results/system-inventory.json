@@ -1,0 +1,29 @@
+﻿{
+    "os":  "Microsoft Windows 11 Home",
+    "release":  "10.0.26200",
+    "cpu":  "Intel(R) Core(TM) Ultra 7 356H",
+    "logical_processors":  16,
+    "visible_ram_mib":  32146,
+    "gpu_query":  "NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 591.74, WDDM, 00000000:02:00.0",
+    "nvidia_smi":  "C:\\Windows\\system32\\nvidia-smi.exe",
+    "existing_cuda_toolkit":  [
+                                  "Cuda compilation tools, release 13.1, V13.1.115",
+                                  "Build cuda_13.1.r13.1/compiler.37061995_0"
+                              ],
+    "existing_nsight":  [
+                            "Nsight Compute 2025.4.1",
+                            "Nsight Systems 2025.5.2"
+                        ],
+    "initial_path_found":  [
+                               "nvidia-smi.exe",
+                               "Python Microsoft Store alias"
+                           ],
+    "initial_path_missing":  [
+                                 "uv",
+                                 "FFmpeg",
+                                 "FFprobe",
+                                 "MediaMTX",
+                                 "trtexec"
+                             ],
+    "driver_changed":  false
+}

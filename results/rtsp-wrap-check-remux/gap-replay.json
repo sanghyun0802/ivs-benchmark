@@ -1,0 +1,13 @@
+{
+  "input": "real cam01 RTSP capture with RTP time base 1/90000",
+  "omitted_absolute": [
+    1347,
+    1348,
+    1419
+  ],
+  "fixed_event_absolute": 1419,
+  "received_after_injection": 1385,
+  "same_identity_for_remaining_frames": true,
+  "fixed_event_not_substituted": true,
+  "next_absolute": 1420
+}

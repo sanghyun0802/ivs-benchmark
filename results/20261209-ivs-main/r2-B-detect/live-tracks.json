@@ -1,0 +1,34 @@
+[
+  {
+    "frame": "cam05_1419",
+    "track": 22,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 15
+  },
+  {
+    "frame": "cam04_1419",
+    "track": 22,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 15
+  },
+  {
+    "frame": "cam02_1419",
+    "track": 22,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 14
+  },
+  {
+    "frame": "cam01_1420",
+    "track": 23,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 14
+  }
+]

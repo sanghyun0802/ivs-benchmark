@@ -1,0 +1,30 @@
+{
+  "events": [
+    {
+      "camera": "cam01",
+      "absolute": "71",
+      "source": "71",
+      "loop": "0",
+      "pts": "212400",
+      "received": "13515.9757658",
+      "queue_drop": "0",
+      "det_start": "13515.9759186",
+      "det_end": "13515.9816088",
+      "batch_id": "47",
+      "batch_size": "1",
+      "tracker_events": "1",
+      "seg_planned": "1",
+      "seg_drop": "0",
+      "seg_start": "13515.9816839",
+      "seg_end": "13516.0826822",
+      "mask_count": "1",
+      "mask_pixels": "2120"
+    }
+  ],
+  "track_event_counts": {
+    "1": 1
+  },
+  "track_near_line_counts": {
+    "1": 34
+  }
+}

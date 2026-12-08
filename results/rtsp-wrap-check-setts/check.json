@@ -1,0 +1,195 @@
+{
+  "metrics": {
+    "cam01": {
+      "first": {
+        "camera": "cam01",
+        "absolute": 1300,
+        "source": 1300,
+        "loop": 0,
+        "pts": 43200,
+        "received": 13113.1345175
+      },
+      "last": {
+        "camera": "cam01",
+        "absolute": 1498,
+        "source": 150,
+        "loop": 1,
+        "pts": 756000,
+        "received": 13115.2128377
+      },
+      "received": 113,
+      "fps": 53.88967494036162,
+      "missing_between_first_last": 86
+    },
+    "cam02": {
+      "first": {
+        "camera": "cam02",
+        "absolute": 1300,
+        "source": 1300,
+        "loop": 0,
+        "pts": 43200,
+        "received": 13113.1186963
+      },
+      "last": {
+        "camera": "cam02",
+        "absolute": 1411,
+        "source": 63,
+        "loop": 1,
+        "pts": 442800,
+        "received": 13115.1834662
+      },
+      "received": 112,
+      "fps": 53.75901692483727,
+      "missing_between_first_last": 0
+    },
+    "cam03": {
+      "first": {
+        "camera": "cam03",
+        "absolute": 1300,
+        "source": 1300,
+        "loop": 0,
+        "pts": 43200,
+        "received": 13113.1515974
+      },
+      "last": {
+        "camera": "cam03",
+        "absolute": 1411,
+        "source": 63,
+        "loop": 1,
+        "pts": 442800,
+        "received": 13115.2330649
+      },
+      "received": 112,
+      "fps": 53.32776034215874,
+      "missing_between_first_last": 0
+    },
+    "cam04": {
+      "first": {
+        "camera": "cam04",
+        "absolute": 1300,
+        "source": 1300,
+        "loop": 0,
+        "pts": 46800,
+        "received": 13113.1679882
+      },
+      "last": {
+        "camera": "cam04",
+        "absolute": 1413,
+        "source": 65,
+        "loop": 1,
+        "pts": 453600,
+        "received": 13115.2323588
+      },
+      "received": 114,
+      "fps": 54.73823353231522,
+      "missing_between_first_last": 0
+    },
+    "cam05": {
+      "first": {
+        "camera": "cam05",
+        "absolute": 1300,
+        "source": 1300,
+        "loop": 0,
+        "pts": 43200,
+        "received": 13113.1678335
+      },
+      "last": {
+        "camera": "cam05",
+        "absolute": 1409,
+        "source": 61,
+        "loop": 1,
+        "pts": 435600,
+        "received": 13115.228713
+      },
+      "received": 110,
+      "fps": 52.89004039292981,
+      "missing_between_first_last": 0
+    },
+    "cam06": {
+      "first": {
+        "camera": "cam06",
+        "absolute": 1300,
+        "source": 1300,
+        "loop": 0,
+        "pts": 43200,
+        "received": 13113.19545
+      },
+      "last": {
+        "camera": "cam06",
+        "absolute": 1410,
+        "source": 62,
+        "loop": 1,
+        "pts": 439200,
+        "received": 13115.2318153
+      },
+      "received": 111,
+      "fps": 54.01781301222257,
+      "missing_between_first_last": 0
+    }
+  },
+  "errors": [
+    "cam01 receive: ValueError: PTS/source identity mismatch: marker=151, ticks=367.000, absolute=1667"
+  ],
+  "streams": {
+    "1": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "0": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "2": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "3": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "4": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "5": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "frame": "cam05_1419",
+    "track": 23,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 13
+  },
+  {
+    "frame": "cam03_1419",
+    "track": 24,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 12
+  },
+  {
+    "frame": "cam02_1419",
+    "track": 24,
+    "class": 0,
+    "x": 474.125,
+    "y": 437.5,
+    "near_frames_so_far": 12
+  }
+]

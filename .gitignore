@@ -1,0 +1,11 @@
+.venv/
+.tools/
+.runtime/
+.runtime-contact*.jpg
+__pycache__/
+*.pyc
+results/**/*.log
+assets/**/*.mp4
+assets/**/*.pt
+assets/**/*.onnx
+assets/**/*.engine

@@ -1,0 +1,20 @@
+{
+  "fps": 25,
+  "width": 2048,
+  "height": 1536,
+  "input_size": 640,
+  "confidence": 0.25,
+  "max_det": 300,
+  "queue_size": 8,
+  "batch_wait_ms": 8,
+  "decode_threads": 1,
+  "gpu_sample_ms": 200,
+  "rtsp_port": 8554,
+  "rtsp_buffer_bytes": 262144,
+  "seek_seconds": [0, 1, 2, 3, 4, 5],
+  "start_delay_ms": [0, 7, 14, 21, 28, 35],
+  "warmup_seconds": 8,
+  "measurement_seconds": 60,
+  "repeats": 3,
+  "line": {"x": 0.74, "y_min": 0.015, "y_max": 0.98, "direction": "right", "hysteresis_px": 12}
+}

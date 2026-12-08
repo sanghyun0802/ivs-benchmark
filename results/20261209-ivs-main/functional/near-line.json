@@ -1,0 +1,268 @@
+[
+  {
+    "frame": "cam01_56",
+    "track": 1,
+    "x": 461.375,
+    "y": 477.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_57",
+    "track": 1,
+    "x": 461.375,
+    "y": 477.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_58",
+    "track": 1,
+    "x": 464.5,
+    "y": 465.75,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_59",
+    "track": 1,
+    "x": 464.5,
+    "y": 465.75,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_60",
+    "track": 1,
+    "x": 465.75,
+    "y": 466.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_61",
+    "track": 1,
+    "x": 465.75,
+    "y": 466.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_62",
+    "track": 1,
+    "x": 465.75,
+    "y": 466.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_63",
+    "track": 1,
+    "x": 466.625,
+    "y": 465.75,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_64",
+    "track": 1,
+    "x": 466.625,
+    "y": 465.75,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_65",
+    "track": 1,
+    "x": 467.375,
+    "y": 463.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_66",
+    "track": 1,
+    "x": 467.375,
+    "y": 463.0,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_67",
+    "track": 1,
+    "x": 469.25,
+    "y": 454.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_68",
+    "track": 1,
+    "x": 469.25,
+    "y": 454.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_69",
+    "track": 1,
+    "x": 472.25,
+    "y": 438.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_69",
+    "track": 2,
+    "x": 472.25,
+    "y": 438.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_70",
+    "track": 1,
+    "x": 472.25,
+    "y": 438.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_70",
+    "track": 2,
+    "x": 472.25,
+    "y": 438.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_71",
+    "track": 1,
+    "x": 474.125,
+    "y": 437.5,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_72",
+    "track": 1,
+    "x": 474.125,
+    "y": 437.5,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_73",
+    "track": 1,
+    "x": 474.625,
+    "y": 437.25,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_74",
+    "track": 1,
+    "x": 474.625,
+    "y": 437.25,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_75",
+    "track": 1,
+    "x": 474.625,
+    "y": 437.0,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_76",
+    "track": 1,
+    "x": 474.75,
+    "y": 437.0,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_77",
+    "track": 1,
+    "x": 475.75,
+    "y": 433.75,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_78",
+    "track": 1,
+    "x": 475.875,
+    "y": 433.75,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_79",
+    "track": 1,
+    "x": 479.25,
+    "y": 425.0,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_80",
+    "track": 1,
+    "x": 479.375,
+    "y": 425.0,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_81",
+    "track": 1,
+    "x": 483.0,
+    "y": 413.75,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_82",
+    "track": 1,
+    "x": 483.0,
+    "y": 413.75,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_83",
+    "track": 1,
+    "x": 484.75,
+    "y": 407.25,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_84",
+    "track": 1,
+    "x": 484.75,
+    "y": 407.25,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_85",
+    "track": 1,
+    "x": 486.375,
+    "y": 408.5,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_86",
+    "track": 1,
+    "x": 486.375,
+    "y": 408.5,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_87",
+    "track": 1,
+    "x": 486.375,
+    "y": 408.5,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_88",
+    "track": 1,
+    "x": 487.375,
+    "y": 407.0,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_89",
+    "track": 1,
+    "x": 487.375,
+    "y": 407.0,
+    "already_emitted": true
+  },
+  {
+    "frame": "cam01_658",
+    "track": 6,
+    "x": 463.0,
+    "y": 195.375,
+    "already_emitted": false
+  },
+  {
+    "frame": "cam01_659",
+    "track": 6,
+    "x": 463.0,
+    "y": 195.5,
+    "already_emitted": false
+  }
+]

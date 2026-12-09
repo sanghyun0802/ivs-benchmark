@@ -1,0 +1,19 @@
+{
+  "arch": "A",
+  "frames": 3600,
+  "duration_s": 10.315643399997498,
+  "fps": 348.98453352903545,
+  "peak_vram_mib": 862.1015625,
+  "gpu_mean_pct": 44.470588235294116,
+  "gpu_samples": 51,
+  "cuda_streams": [
+    1620462845248,
+    1620462847216,
+    1620462847136,
+    1620462847280,
+    1620462846992,
+    1620462846880
+  ],
+  "includes": "CPU RGB planar layout, pinned H2D, CUDA normalization, TRT, D2H, confidence filter",
+  "excludes": "video decode, resize/letterbox, tracking, segmentation, CUDA/model warmup"
+}

@@ -1,0 +1,414 @@
+{
+  "arch": "C4",
+  "mode": "detect",
+  "functional": false,
+  "channels": 10,
+  "measure_start": 98950.4921388,
+  "measure_end": 99010.5267319,
+  "target_seconds": 60,
+  "receiver_setup_start": 98936.6873959,
+  "first_publisher_start_ms": 5664.25000000163,
+  "settings": {
+    "fps": 25,
+    "width": 2048,
+    "height": 1536,
+    "input_size": 640,
+    "confidence": 0.25,
+    "max_det": 300,
+    "queue_size": 8,
+    "batch_wait_ms": 8,
+    "decode_threads": 1,
+    "gpu_sample_ms": 200,
+    "rtsp_port": 8554,
+    "rtsp_buffer_bytes": 262144,
+    "seek_seconds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "start_delay_ms": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49,
+      56,
+      63
+    ],
+    "warmup_seconds": 8,
+    "measurement_seconds": 60,
+    "repeats": 3,
+    "line": {
+      "x": 0.74,
+      "y_min": 0.015,
+      "y_max": 0.98,
+      "direction": "right",
+      "hysteresis_px": 12
+    },
+    "detect_stride": 1,
+    "packet_metrics": true,
+    "detach_seg": false,
+    "ipc": true,
+    "decode_path": "nvdec"
+  },
+  "frame_count": 1348,
+  "start_ids": [
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    425
+  ],
+  "end_ids": [
+    1700,
+    1725,
+    1750,
+    1775,
+    1800,
+    1825,
+    1850,
+    1875,
+    1900,
+    1925
+  ],
+  "receiver_first": [
+    [
+      25,
+      98943.8011788
+    ],
+    [
+      50,
+      98943.8242201
+    ],
+    [
+      75,
+      98943.7856879
+    ],
+    [
+      100,
+      98943.8194096
+    ],
+    [
+      125,
+      98943.7954956
+    ],
+    [
+      150,
+      98943.8106097
+    ],
+    [
+      175,
+      98943.7903031
+    ],
+    [
+      200,
+      98943.8307826
+    ],
+    [
+      225,
+      98943.8148639
+    ],
+    [
+      250,
+      98943.7797482
+    ]
+  ],
+  "receiver_last": [
+    [
+      1700,
+      99010.5045888
+    ],
+    [
+      1725,
+      99010.4956193
+    ],
+    [
+      1750,
+      99010.4976594
+    ],
+    [
+      1775,
+      99010.4953763
+    ],
+    [
+      1800,
+      99010.5267319
+    ],
+    [
+      1825,
+      99010.496972
+    ],
+    [
+      1850,
+      99010.4992535
+    ],
+    [
+      1875,
+      99010.5264645
+    ],
+    [
+      1900,
+      99010.4983893
+    ],
+    [
+      1925,
+      99010.4964342
+    ]
+  ],
+  "window_first": [
+    [
+      200,
+      98950.5030707
+    ],
+    [
+      225,
+      98950.4965023
+    ],
+    [
+      250,
+      98950.4981343
+    ],
+    [
+      275,
+      98950.495357
+    ],
+    [
+      300,
+      98950.5245674
+    ],
+    [
+      325,
+      98950.493794
+    ],
+    [
+      350,
+      98950.4933145
+    ],
+    [
+      375,
+      98950.5242507
+    ],
+    [
+      400,
+      98950.4959558
+    ],
+    [
+      425,
+      98950.4921388
+    ]
+  ],
+  "window_end": [
+    [
+      1700,
+      99010.5045888
+    ],
+    [
+      1725,
+      99010.4956193
+    ],
+    [
+      1750,
+      99010.4976594
+    ],
+    [
+      1775,
+      99010.4953763
+    ],
+    [
+      1800,
+      99010.5267319
+    ],
+    [
+      1825,
+      99010.496972
+    ],
+    [
+      1850,
+      99010.4992535
+    ],
+    [
+      1875,
+      99010.5264645
+    ],
+    [
+      1900,
+      99010.4983893
+    ],
+    [
+      1925,
+      99010.4964342
+    ]
+  ],
+  "receiver_info": {
+    "2": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "0/0",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "6": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "0/0",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "9": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "0": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "1": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "8": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "5": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "7": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "0/0",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "3": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    },
+    "4": {
+      "decoder": "h264",
+      "mode": "NVDEC",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "cuda_startup_serialized": true,
+      "is_hwaccel": true,
+      "host_pixel_format": "nv12"
+    }
+  },
+  "errors": [],
+  "publisher_launch_stagger_ms": [
+    0.0,
+    11.909599998034537,
+    25.30230001138989,
+    39.12240000499878,
+    52.11440000857692,
+    65.5758000066271,
+    79.95590000064112,
+    94.56340000906494,
+    108.48160000750795,
+    122.29389999993145
+  ],
+  "detect_engines": 1,
+  "seg_engines": 0,
+  "detect_streams": [
+    2272553420240
+  ],
+  "seg_streams": [],
+  "detect_activation_bytes": [
+    60620800
+  ],
+  "seg_activation_bytes": [],
+  "decode_pid": 25168,
+  "inference_pid": 17400
+}

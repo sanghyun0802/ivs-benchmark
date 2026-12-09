@@ -1,0 +1,39 @@
+2026/12/09 01:01:08 INF MediaMTX v1.22.1, windows, amd64
+2026/12/09 01:01:08 INF configuration loaded from C:\Users\skdud\OneDrive\문서\_Code\002_ivs-benchmark\.runtime\mediamtx.yml
+2026/12/09 01:01:08 INF [RTSP] started with listeners on 127.0.0.1:8554 (TCP/RTSP)
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55592] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55592] closed: EOF
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55596] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55596] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55597] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55597] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55598] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55598] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55599] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55599] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55600] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55600] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55601] opened
+2026/12/09 01:01:08 INF [RTSP] [conn 127.0.0.1:55601] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55602] opened
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55602] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55603] opened
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55603] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55604] opened
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55604] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55595] opened
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55595] closed: EOF
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55605] opened
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55605] closed: no stream is available on path 'cam01'
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55606] opened
+2026/12/09 01:01:09 INF [RTSP] [session 01e601f7] created by 127.0.0.1:55606
+2026/12/09 01:01:09 INF [path cam01] stream is available and online, 1 track (H264)
+2026/12/09 01:01:09 INF [RTSP] [session 01e601f7] is publishing to path 'cam01'
+2026/12/09 01:01:09 INF [path cam01] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:01:09 INF [RTSP] [conn 127.0.0.1:55607] opened
+2026/12/09 01:01:09 INF [RTSP] [session bbe92cbd] created by 127.0.0.1:55607
+2026/12/09 01:01:09 INF [RTSP] [session bbe92cbd] is reading from path 'cam01', with TCP, 1 track (H264)
+2026/12/09 01:01:41 INF [RTSP] [session bbe92cbd] destroyed: torn down by 127.0.0.1:55607
+2026/12/09 01:01:41 INF [RTSP] [conn 127.0.0.1:55607] closed: read tcp 127.0.0.1:8554->127.0.0.1:55607: wsarecv: An established connection was aborted by the software in your host machine.
+2026/12/09 01:01:41 INF [RTSP] [conn 127.0.0.1:55606] closed: read tcp 127.0.0.1:8554->127.0.0.1:55606: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:01:41 INF [RTSP] [session 01e601f7] destroyed: not in use

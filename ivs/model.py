@@ -8,6 +8,7 @@ import torch
 import torch.nn.functional as functional
 
 from .common import MODELS, config, sha256, write_json
+from .video import prepare_frame
 
 # Keep Windows DLL search handles open for the life of the process.
 _dll_handles = []
@@ -47,25 +48,7 @@ def build():
                 format="onnx", imgsz=size, batch=max_batch, dynamic=max_batch > 1,
                 simplify=False, opset=17, device="cpu", nms=False, max_det=settings["max_det"],
             )
-            builder = trt.Builder(LOGGER)
-            network = builder.create_network(0)
-            parser = trt.OnnxParser(network, LOGGER)
-            if not parser.parse(onnx.read_bytes()):
-                raise RuntimeError("\n".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
-            options = builder.create_builder_config()
-            options.set_flag(trt.BuilderFlag.FP16)
-            options.clear_flag(trt.BuilderFlag.TF32)
-            options.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
-            options.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 1 << 30)
-            if max_batch > 1:
-                profile = builder.create_optimization_profile()
-                name = network.get_input(0).name
-                profile.set_shape(name, (1, 3, size, size), (2, 3, size, size), (max_batch, 3, size, size))
-                options.add_optimization_profile(profile)
-            blob = builder.build_serialized_network(network, options)
-            if blob is None:
-                raise RuntimeError(f"FP16 build failed for {engine_path.name}")
-            engine_path.write_bytes(bytes(blob))
+            build_engine(engine_path, onnx, size, max_batch)
         runner = Engine(engine_path, max_batch)
         image = np.zeros((size, size, 3), np.uint8)
         shapes = {}
@@ -88,26 +71,28 @@ def build():
     write_json(MODELS / "verification.json", metadata)
 
 
-def letterbox(image, size):
-    height, width = image.shape[:2]
-    if (height, width) == (size, size):
-        return image
-    ratio = min(size / width, size / height)
-    new_w, new_h = round(width * ratio), round(height * ratio)
-    if (new_h, new_w) != (height, width):
-        image = cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
-    left, top = (size - new_w) // 2, (size - new_h) // 2
-    return cv2.copyMakeBorder(image, top, size-new_h-top, left, size-new_w-left, cv2.BORDER_CONSTANT, value=(114, 114, 114))
-
-
-def prepare_frame(frame, size):
-    # Scale and convert YUV -> BGR once in libswscale, then add model padding.
-    ratio = min(size / frame.width, size / frame.height)
-    image = frame.to_ndarray(
-        width=round(frame.width * ratio), height=round(frame.height * ratio),
-        format="bgr24", interpolation="BILINEAR",
-    )
-    return letterbox(image, size)
+def build_engine(path, onnx, size, max_batch):
+    builder = trt.Builder(LOGGER)
+    network = builder.create_network(0)
+    parser = trt.OnnxParser(network, LOGGER)
+    if not parser.parse(onnx.read_bytes()):
+        raise RuntimeError("\n".join(str(parser.get_error(i)) for i in range(parser.num_errors)))
+    options = builder.create_builder_config()
+    options.set_flag(trt.BuilderFlag.FP16)
+    options.clear_flag(trt.BuilderFlag.TF32)
+    options.profiling_verbosity = trt.ProfilingVerbosity.DETAILED
+    options.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 1 << 30)
+    name = network.get_input(0).name
+    single = (1, 3, size, size)
+    if max_batch > 1:
+        profile = builder.create_optimization_profile()
+        profile.set_shape(name, single, (2, 3, size, size), (max_batch, 3, size, size))
+        if options.add_optimization_profile(profile) < 0:
+            raise RuntimeError("TensorRT rejected the inference profile")
+    blob = builder.build_serialized_network(network, options)
+    if blob is None:
+        raise RuntimeError(f"TensorRT build failed for {path.name}")
+    path.write_bytes(bytes(blob))
 
 
 class Engine:

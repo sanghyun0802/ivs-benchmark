@@ -1,0 +1,4 @@
+A/detect: 6 RTSP publishers started
+r3-A-detect: 9000/9000 detection, 0 Seg, 301 GPU samples, 60.139 s, errors=[]
+
+2026-12-09T01:33:22.113162 ['realtime', 'A', 'detect', '--seconds', '60']

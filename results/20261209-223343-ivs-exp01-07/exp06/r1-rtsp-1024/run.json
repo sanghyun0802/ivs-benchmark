@@ -1,0 +1,275 @@
+{
+  "arch": "C4",
+  "mode": "seg",
+  "functional": false,
+  "channels": 6,
+  "measure_start": 98700.5796241,
+  "measure_end": 98760.6050502,
+  "target_seconds": 60,
+  "receiver_setup_start": 98688.1789394,
+  "first_publisher_start_ms": 4579.183100009686,
+  "settings": {
+    "fps": 25,
+    "width": 1024,
+    "height": 768,
+    "input_size": 640,
+    "confidence": 0.25,
+    "max_det": 300,
+    "queue_size": 8,
+    "batch_wait_ms": 8,
+    "decode_threads": 1,
+    "gpu_sample_ms": 200,
+    "rtsp_port": 8554,
+    "rtsp_buffer_bytes": 262144,
+    "seek_seconds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start_delay_ms": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35
+    ],
+    "warmup_seconds": 8,
+    "measurement_seconds": 60,
+    "repeats": 3,
+    "line": {
+      "x": 0.74,
+      "y_min": 0.015,
+      "y_max": 0.98,
+      "direction": "right",
+      "hysteresis_px": 6
+    },
+    "detect_stride": 1,
+    "packet_metrics": true,
+    "detach_seg": false,
+    "ipc": false,
+    "decode_path": "cpu",
+    "marker_divisor": 2
+  },
+  "frame_count": 1348,
+  "start_ids": [
+    200,
+    225,
+    250,
+    275,
+    300,
+    325
+  ],
+  "end_ids": [
+    1700,
+    1725,
+    1750,
+    1775,
+    1800,
+    1825
+  ],
+  "receiver_first": [
+    [
+      25,
+      98693.5817388
+    ],
+    [
+      50,
+      98693.6136976
+    ],
+    [
+      75,
+      98693.5821448
+    ],
+    [
+      100,
+      98693.5824291
+    ],
+    [
+      125,
+      98693.6143942
+    ],
+    [
+      150,
+      98693.5826341
+    ]
+  ],
+  "receiver_last": [
+    [
+      1700,
+      98760.5846928
+    ],
+    [
+      1725,
+      98760.6048407
+    ],
+    [
+      1750,
+      98760.5848481
+    ],
+    [
+      1775,
+      98760.5847825
+    ],
+    [
+      1800,
+      98760.6050502
+    ],
+    [
+      1825,
+      98760.5844484
+    ]
+  ],
+  "window_first": [
+    [
+      200,
+      98700.5894297
+    ],
+    [
+      225,
+      98700.5998148
+    ],
+    [
+      250,
+      98700.5796241
+    ],
+    [
+      275,
+      98700.5890379
+    ],
+    [
+      300,
+      98700.5994019
+    ],
+    [
+      325,
+      98700.589495
+    ]
+  ],
+  "window_end": [
+    [
+      1700,
+      98760.5846928
+    ],
+    [
+      1725,
+      98760.6048407
+    ],
+    [
+      1750,
+      98760.5848481
+    ],
+    [
+      1775,
+      98760.5847825
+    ],
+    [
+      1800,
+      98760.6050502
+    ],
+    [
+      1825,
+      98760.5844484
+    ]
+  ],
+  "receiver_info": {
+    "0": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 1024,
+      "height": 768,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "is_hwaccel": false,
+      "host_pixel_format": "yuv420p"
+    },
+    "2": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 1024,
+      "height": 768,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "is_hwaccel": false,
+      "host_pixel_format": "yuv420p"
+    },
+    "3": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 1024,
+      "height": 768,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "is_hwaccel": false,
+      "host_pixel_format": "yuv420p"
+    },
+    "5": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 1024,
+      "height": 768,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "is_hwaccel": false,
+      "host_pixel_format": "yuv420p"
+    },
+    "4": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 1024,
+      "height": 768,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "is_hwaccel": false,
+      "host_pixel_format": "yuv420p"
+    },
+    "1": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 1024,
+      "height": 768,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp",
+      "is_hwaccel": false,
+      "host_pixel_format": "yuv420p"
+    }
+  },
+  "errors": [],
+  "publisher_launch_stagger_ms": [
+    0.0,
+    16.68279999285005,
+    27.67100000346545,
+    38.46809999959078,
+    53.810999990673736,
+    69.42659999185707
+  ],
+  "detect_engines": 1,
+  "seg_engines": 1,
+  "detect_streams": [
+    2087584992976
+  ],
+  "seg_streams": [
+    2087584995584
+  ],
+  "detect_activation_bytes": [
+    60620800
+  ],
+  "seg_activation_bytes": [
+    15566848
+  ]
+}

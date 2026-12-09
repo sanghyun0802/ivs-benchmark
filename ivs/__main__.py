@@ -50,6 +50,7 @@ def subprocess_run(folder, label, command, proof):
     print(f"{label}: {log.relative_to(ROOT)}", flush=True)
     with log.open("ab") as output:
         output.write(f"\n{dt.datetime.now().isoformat()} {command}\n".encode())
+        output.flush()
         subprocess.run([sys.executable, "-u", "-m", "ivs", *command, "--output", str(target)],
                        cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, check=True)
 

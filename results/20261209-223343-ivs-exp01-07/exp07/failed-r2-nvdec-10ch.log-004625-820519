@@ -1,0 +1,17 @@
+
+2026-12-09T23:35:12.202965+09:00 ['ivs.campaign', 'worker', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp07\\r2-nvdec-10ch.inputs.json', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp07\\r2-nvdec-10ch', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\quality\\truth.json']
+C4/detect: 10 RTSP publishers started
+r2-nvdec-10ch: 0/15000 detection, 0 Seg, 27 GPU samples, 5.386 s, errors=['One or more channels did not reach the planned end boundary', "cam01 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam08 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam06 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam03 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam05 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam04 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam10 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam07 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'", "cam09 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'"]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 271, in <module>
+    main()
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 262, in main
+    worker(args.spec, args.output, args.truth)
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 115, in worker
+    sample_sources=sources).run()
+                            ^^^^^
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\runner.py", line 402, in run
+    raise RuntimeError("; ".join(self.errors))
+RuntimeError: One or more channels did not reach the planned end boundary; cam01 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam08 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam06 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam03 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam05 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam04 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam10 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam07 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'; cam09 receive: ExternalError: [Errno 542398533] Generic error in an external library: 'avcodec_send_packet()'

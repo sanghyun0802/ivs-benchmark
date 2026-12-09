@@ -1,0 +1,110 @@
+{
+  "reference": "Human review of freshly decoded marked clip, zero-based source IDs, 640x640 model box coordinates",
+  "crossings": [
+    {
+      "class": 0,
+      "source": 73,
+      "window_frames": 5,
+      "uncertainty_frames": [
+        71,
+        75
+      ],
+      "evidence": "line-02.jpg",
+      "description": "First walking person, left to right. Estimate from the midpoint of their enclosing rectangle near the line."
+    }
+  ],
+  "person_boxes": {
+    "58": [
+      445,
+      386,
+      484,
+      465
+    ],
+    "62": [
+      448,
+      388,
+      485,
+      467
+    ],
+    "65": [
+      447,
+      381,
+      487,
+      468
+    ],
+    "68": [
+      448,
+      370,
+      489,
+      457
+    ],
+    "70": [
+      453,
+      361,
+      492,
+      438
+    ],
+    "71": [
+      455,
+      357,
+      492,
+      437
+    ],
+    "72": [
+      455,
+      355,
+      492,
+      436
+    ],
+    "73": [
+      455,
+      354,
+      494,
+      436
+    ],
+    "75": [
+      455,
+      352,
+      496,
+      436
+    ],
+    "76": [
+      453,
+      351,
+      497,
+      434
+    ],
+    "79": [
+      459,
+      340,
+      501,
+      426
+    ],
+    "81": [
+      465,
+      336,
+      505,
+      413
+    ]
+  },
+  "walking_presence": {
+    "25": 0,
+    "50": 1,
+    "100": 1,
+    "125": 1,
+    "150": 1,
+    "200": 0,
+    "250": 0,
+    "375": 0,
+    "450": 0,
+    "550": 0,
+    "800": 0,
+    "975": 0,
+    "1025": 1,
+    "1050": 1,
+    "1075": 1,
+    "1100": 1,
+    "1300": 0
+  },
+  "presence_excludes_cyclist_frames": true
+}

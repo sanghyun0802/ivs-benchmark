@@ -1,0 +1,17 @@
+{
+  "realtime_planned": 81,
+  "realtime_valid": 81,
+  "throughput_valid": 4,
+  "verified_invariants": [
+    "camera/absolute/source/loop identities",
+    "frame and cutoff ledgers",
+    "batch membership",
+    "clock ordering",
+    "fixed Seg IDs",
+    "packet/frame joins",
+    "requested decoder per receiver",
+    "independent CSV recount of completion and loss",
+    "throughput FPS and GPU/VRAM"
+  ],
+  "issues": []
+}

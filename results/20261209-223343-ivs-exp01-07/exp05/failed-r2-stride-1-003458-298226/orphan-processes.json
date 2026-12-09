@@ -1,0 +1,50 @@
+﻿[
+    {
+        "Name":  "mediamtx.exe",
+        "ProcessId":  11276,
+        "ParentProcessId":  34128,
+        "CreationDate":  "\/Date(1796829281159)\/",
+        "ExecutablePath":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\mediamtx\\mediamtx.exe",
+        "CommandLine":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\mediamtx\\mediamtx.exe C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\mediamtx.yml"
+    },
+    {
+        "Name":  "ffmpeg.exe",
+        "ProcessId":  35312,
+        "ParentProcessId":  34128,
+        "CreationDate":  "\/Date(1796829286796)\/",
+        "ExecutablePath":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "CommandLine":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe -hide_banner -nostdin -loglevel warning -re -stream_loop -1 -i C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\rtsp-2048x1536-25fps.mp4 -map 0:v:0 -an -c copy -bsf:v setts=pts=N/(25*TB):dts=N/(25*TB):duration=1/(25*TB) -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam01"
+    },
+    {
+        "Name":  "ffmpeg.exe",
+        "ProcessId":  35680,
+        "ParentProcessId":  34128,
+        "CreationDate":  "\/Date(1796829286806)\/",
+        "ExecutablePath":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "CommandLine":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe -hide_banner -nostdin -loglevel warning -re -stream_loop -1 -i C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-1s-b0aa45e15ee1.mp4 -map 0:v:0 -an -c copy -bsf:v setts=pts=N/(25*TB):dts=N/(25*TB):duration=1/(25*TB) -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam02"
+    },
+    {
+        "Name":  "ffmpeg.exe",
+        "ProcessId":  16644,
+        "ParentProcessId":  34128,
+        "CreationDate":  "\/Date(1796829286821)\/",
+        "ExecutablePath":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "CommandLine":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe -hide_banner -nostdin -loglevel warning -re -stream_loop -1 -i C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-2s-b0aa45e15ee1.mp4 -map 0:v:0 -an -c copy -bsf:v setts=pts=N/(25*TB):dts=N/(25*TB):duration=1/(25*TB) -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam03"
+    },
+    {
+        "Name":  "ffmpeg.exe",
+        "ProcessId":  10560,
+        "ParentProcessId":  34128,
+        "CreationDate":  "\/Date(1796829286835)\/",
+        "ExecutablePath":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "CommandLine":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe -hide_banner -nostdin -loglevel warning -re -stream_loop -1 -i C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-3s-b0aa45e15ee1.mp4 -map 0:v:0 -an -c copy -bsf:v setts=pts=N/(25*TB):dts=N/(25*TB):duration=1/(25*TB) -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam04"
+    },
+    {
+        "Name":  "ffmpeg.exe",
+        "ProcessId":  32316,
+        "ParentProcessId":  34128,
+        "CreationDate":  "\/Date(1796829286845)\/",
+        "ExecutablePath":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "CommandLine":  "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.tools\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe -hide_banner -nostdin -loglevel warning -re -stream_loop -1 -i C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-4s-b0aa45e15ee1.mp4 -map 0:v:0 -an -c copy -bsf:v setts=pts=N/(25*TB):dts=N/(25*TB):duration=1/(25*TB) -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam05"
+    }
+]

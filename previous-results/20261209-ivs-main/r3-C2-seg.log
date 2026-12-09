@@ -1,0 +1,4 @@
+C2/seg: 6 RTSP publishers started
+r3-C2-seg: 8998/9000 detection, 6 Seg, 301 GPU samples, 60.205 s, errors=[]
+
+2026-12-09T01:25:47.363272 ['realtime', 'C2', 'seg', '--seconds', '60', '--events', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-ivs-main\\baseline\\events.json']

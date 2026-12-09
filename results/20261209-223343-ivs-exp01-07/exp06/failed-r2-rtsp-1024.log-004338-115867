@@ -1,0 +1,16 @@
+
+2026-12-10T00:17:02.893490+09:00 ['ivs.campaign', 'worker', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp06\\r2-rtsp-1024.inputs.json', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp06\\r2-rtsp-1024', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\quality\\truth.json']
+r2-rtsp-1024: 0/9000 detection, 0 Seg, 1 GPU samples, 0.006 s, errors=["Run: RuntimeError: RTSP port 8554 already in use. Stop the project's publishers first."]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 314, in <module>
+    main()
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 305, in main
+    worker(args.spec, args.output, args.truth)
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 115, in worker
+    sample_sources=sources).run()
+                            ^^^^^
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\runner.py", line 402, in run
+    raise RuntimeError("; ".join(self.errors))
+RuntimeError: Run: RuntimeError: RTSP port 8554 already in use. Stop the project's publishers first.

@@ -1,0 +1,41 @@
+
+2026-12-10T00:14:13.816317+09:00 ['ivs.campaign', 'worker', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp05\\r2-stride-1.inputs.json', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp05\\r2-stride-1', 'C:\\Users\\skdud\\OneDrive\\ë¬¸ì„œ\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\quality\\truth.json']
+C4/seg: 6 RTSP publishers started
+Traceback (most recent call last):
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\.venv\Lib\site-packages\psutil\_pswindows.py", line 874, in wait
+    exit_code = cext.proc_wait(self.pid, cext_timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_psutil_windows.TimeoutExpired: WaitForSingleObject() returned WAIT_TIMEOUT
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\.venv\Lib\site-packages\psutil\__init__.py", line 1374, in wait
+    self._exitcode = self._proc.wait(timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\.venv\Lib\site-packages\psutil\_pswindows.py", line 666, in wrapper
+    return fun(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\.venv\Lib\site-packages\psutil\_pswindows.py", line 877, in wait
+    raise TimeoutExpired(timeout, self.pid, self._name) from err
+psutil.TimeoutExpired: timeout after 5 seconds (pid=19316)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 314, in <module>
+    main()
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 305, in main
+    worker(args.spec, args.output, args.truth)
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\campaign.py", line 115, in worker
+    sample_sources=sources).run()
+                            ^^^^^
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\runner.py", line 392, in run
+    stop_processes([entry for _, entry in publishers])
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\ivs\rtsp.py", line 62, in stop_processes
+    process.wait(5)
+  File "C:\Users\skdud\OneDrive\¹®¼­\_Code\002_ivs-benchmark\.venv\Lib\site-packages\psutil\__init__.py", line 1377, in wait
+    raise exc from err
+psutil.TimeoutExpired: timeout after 5 seconds (pid=19316)

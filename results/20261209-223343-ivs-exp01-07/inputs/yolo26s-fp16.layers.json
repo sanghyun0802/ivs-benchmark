@@ -1,0 +1,4441 @@
+{"Layers": [{
+  "Name": "__mye17399_0_myl0_0",
+  "LayerType": "shape_call",
+  "Inputs": [],
+  "Outputs": [],
+  "TacticName": "",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_Cast_myl0_1",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "images",
+    "Dimensions": [-1,3,640,640],
+    "Format/Datatype": "Float"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.0/conv/Conv_output_0.1_37_myl0",
+    "Dimensions": [-1,3,640,640],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Cast_0x3b441d5055b4b7cea23b5913dc8b90df",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/model.0/conv/Conv_myl0_2",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.0/conv/Conv_output_0.1_37_myl0",
+    "Dimensions": [-1,3,640,640],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_38_myl0",
+    "Dimensions": [-1,32,320,320],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna2_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_3",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_38_myl0",
+    "Dimensions": [-1,32,320,320],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.1/conv/Conv_output_0.1_39_myl0",
+    "Dimensions": [-1,32,320,320],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x705d77ef9a47b4b5deb37807f9a5a60a_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.0/act/Sigmoid]\u001f[ONNX Layer: /model.0/act/Mul]"
+},{
+  "Name": "/model.1/conv/Conv_myl0_4",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.1/conv/Conv_output_0.1_39_myl0",
+    "Dimensions": [-1,32,320,320],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_40_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_5",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_40_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.2/cv1/conv/Conv_output_0.1_41_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xa3deb4a7257552d893bcb42fa5219c12_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.1/act/Sigmoid]\u001f[ONNX Layer: /model.1/act/Mul]"
+},{
+  "Name": "/model.2/cv1/conv/Conv_myl0_6",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.2/cv1/conv/Conv_output_0.1_41_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_42_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x64x32_stage3_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_7",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_42_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.2/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_44_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0xb779139091b3bfada5c935a24f193596_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.2/cv1/act/Mul]\u001f[ONNX Layer: /model.2/Split]"
+},{
+  "Name": "/model.2/m.0/cv1/conv/Conv_myl0_8",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.2/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_45_myl0",
+    "Dimensions": [-1,16,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x32_stage1_warpsize4x1x1_g1_tensor16x8x16_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_9",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_45_myl0",
+    "Dimensions": [-1,16,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.2/m.0/cv2/conv/Conv_output_0.1_46_myl0",
+    "Dimensions": [-1,16,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x826ab909f4dfc40733ccf45931392156_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.2/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.2/m.0/cv2/conv/Conv_myl0_10",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.2/m.0/cv2/conv/Conv_output_0.1_46_myl0",
+    "Dimensions": [-1,16,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_47_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna4_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_11",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.2/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_47_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.2/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0xb3c9ccf7e33f654e6c71194cceeae017_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.2/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.2/m.0/Add]"
+},{
+  "Name": "__myl_Slic_myl0_12",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_44_myl0",
+    "Dimensions": [-1,64,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.2/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0x1a900a30d2e19d32773bdb259dcc9846_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/Split]"
+},{
+  "Name": "/model.2/cv2/conv/Conv_myl0_13",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.2/Concat_output_0.1_myl0",
+    "Dimensions": [-1,96,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_50_myl0",
+    "Dimensions": [-1,128,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_14",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_50_myl0",
+    "Dimensions": [-1,128,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.3/conv/Conv_output_0.1_51_myl0",
+    "Dimensions": [-1,128,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xb1c0e56af0ebc09accfff92208863289_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.2/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.2/cv2/act/Mul]"
+},{
+  "Name": "/model.3/conv/Conv_myl0_15",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.3/conv/Conv_output_0.1_51_myl0",
+    "Dimensions": [-1,128,160,160],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_52_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.3/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_16",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_52_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.4/cv1/conv/Conv_output_0.1_53_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x408ef1e322dbc0b90704ce6d1a1a32d3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.3/act/Sigmoid]\u001f[ONNX Layer: /model.3/act/Mul]"
+},{
+  "Name": "/model.4/cv1/conv/Conv_myl0_17",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.4/cv1/conv/Conv_output_0.1_53_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_54_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_18",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_54_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.4/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_56_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0x4c66c26fb8dada6140965e4905722130_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.4/cv1/act/Mul]\u001f[ONNX Layer: /model.4/Split]"
+},{
+  "Name": "/model.4/m.0/cv1/conv/Conv_myl0_19",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.4/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_57_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_20",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_57_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.4/m.0/cv2/conv/Conv_output_0.1_58_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xd2f4605f7ac0cee100a0b889cd86a708_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.4/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.4/m.0/cv2/conv/Conv_myl0_21",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.4/m.0/cv2/conv/Conv_output_0.1_58_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_59_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_22",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.4/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_59_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.4/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0xda9e63c8d3532d53400de7707418003a_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.4/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.4/m.0/Add]"
+},{
+  "Name": "__myl_Slic_myl0_23",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_56_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.4/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0xe6a8b85867ef8fbad0c7fd725be3113f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/Split]"
+},{
+  "Name": "/model.4/cv2/conv/Conv_myl0_24",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.4/Concat_output_0.1_myl0",
+    "Dimensions": [-1,192,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_62_myl0",
+    "Dimensions": [-1,256,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm86_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize256x128x32_stage2_warpsize4x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_25",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_62_myl0",
+    "Dimensions": [-1,256,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.15/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x8069165b59f66467575511101050f67c_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.4/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.4/cv2/act/Mul]"
+},{
+  "Name": "/model.5/conv/Conv_myl0_26",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.15/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_64_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x256x32_stage3_warpsize2x4x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.5/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_27",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_64_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/cv1/conv/Conv_output_0.1_65_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x30cb85cba5e8f00350aca57c4b426805_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.5/act/Sigmoid]\u001f[ONNX Layer: /model.5/act/Mul]"
+},{
+  "Name": "/model.6/cv1/conv/Conv_myl0_28",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/cv1/conv/Conv_output_0.1_65_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_66_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_29",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_66_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_68_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0x07afed4fcafd7d4bb9a7ef1ba287206f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.6/cv1/act/Mul]\u001f[ONNX Layer: /model.6/Split]"
+},{
+  "Name": "/model.6/m.0/cv2/conv/Conv+/model.6/m.0/cv1/conv/Conv_myl0_30",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye55289_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/cv2/conv/Conv]\u001f[ONNX Layer: /model.6/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_31",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55289_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/m.0/m/m.0/cv1/conv/Conv_output_0.1_71_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7ef7aa5806364075b6ea01a6d07f6a7d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.6/m.0/m/m.0/cv1/conv/Conv_myl0_32",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/m/m.0/cv1/conv/Conv_output_0.1_71_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_72_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_33",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_72_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/m.0/m/m.0/cv2/conv/Conv_output_0.1_73_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xdc8244b6a6a5a63d6f29dbe2d1098292",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/m/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.6/m.0/m/m.0/cv2/conv/Conv_myl0_34",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/m/m.0/cv2/conv/Conv_output_0.1_73_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_74_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_35",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/m/m.0/cv1/conv/Conv_output_0.1_71_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_74_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/m.0/m/m.1/cv1/conv/Conv_output_0.1_75_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x82105f27da3e04e276a165d402b0ddc2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/m/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.6/m.0/m/m.0/Add]"
+},{
+  "Name": "/model.6/m.0/m/m.1/cv1/conv/Conv_myl0_36",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/m/m.1/cv1/conv/Conv_output_0.1_75_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_76_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.1/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_37",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_76_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/m.0/m/m.1/cv2/conv/Conv_output_0.1_77_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xdc8244b6a6a5a63d6f29dbe2d1098292",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.1/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/m/m.1/cv1/act/Mul]"
+},{
+  "Name": "/model.6/m.0/m/m.1/cv2/conv/Conv_myl0_38",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/m/m.1/cv2/conv/Conv_output_0.1_77_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_78_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.1/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_39",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55289_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x916039dd742a4c677bb52f451bc1ca88",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/cv2/act/Mul]"
+},{
+  "Name": "__myl_SiluAdd_myl0_40",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/m/m.1/cv1/conv/Conv_output_0.1_75_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_78_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x02372b6cbd0737a5363e2d9fb52db374",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/m/m.1/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/m/m.1/cv2/act/Mul]\u001f[ONNX Layer: /model.6/m.0/m/m.1/Add]"
+},{
+  "Name": "/model.6/m.0/cv3/conv/Conv_myl0_41",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_80_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/cv3/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_42",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_80_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7226c7dab0807af744b182519a21621f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/m.0/cv3/act/Sigmoid]\u001f[ONNX Layer: /model.6/m.0/cv3/act/Mul]"
+},{
+  "Name": "__myl_Slic_myl0_43",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_68_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.6/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0x711c5b23ad008c1d3198d7b82ef67b8c_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/Split]"
+},{
+  "Name": "/model.6/cv2/conv/Conv_myl0_44",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.6/Concat_output_0.1_myl0",
+    "Dimensions": [-1,384,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_83_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize256x128x32_stage3_warpsize4x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_45",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_83_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.12/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x43b94bfde1faa8d29ed4890d4eef2ac5_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.6/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.6/cv2/act/Mul]"
+},{
+  "Name": "/model.7/conv/Conv_myl0_46",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.12/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_85_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.7/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_47",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_85_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/cv1/conv/Conv_output_0.1_86_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x126be08ef058a0526d86cfc410cd39a2_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.7/act/Sigmoid]\u001f[ONNX Layer: /model.7/act/Mul]"
+},{
+  "Name": "/model.8/cv1/conv/Conv_myl0_48",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/cv1/conv/Conv_output_0.1_86_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_87_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_49",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_87_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_89_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0xc2b395b0c528ac23ad9a66831f6a6993_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.8/cv1/act/Mul]\u001f[ONNX Layer: /model.8/Split]"
+},{
+  "Name": "/model.8/m.0/cv2/conv/Conv+/model.8/m.0/cv1/conv/Conv_myl0_50",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye55268_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16_aligna4_alignc4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/cv2/conv/Conv]\u001f[ONNX Layer: /model.8/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_51",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55268_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/m.0/m/m.0/cv1/conv/Conv_output_0.1_92_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xee4db3fd8be3edec647579988fb2d2a4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.8/m.0/m/m.0/cv1/conv/Conv_myl0_52",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/m/m.0/cv1/conv/Conv_output_0.1_92_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_93_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_53",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_93_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/m.0/m/m.0/cv2/conv/Conv_output_0.1_94_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x4ca74bfdfad631a3882cccc4ecbf1593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/m/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.8/m.0/m/m.0/cv2/conv/Conv_myl0_54",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/m/m.0/cv2/conv/Conv_output_0.1_94_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_95_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_55",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/m/m.0/cv1/conv/Conv_output_0.1_92_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_95_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/m.0/m/m.1/cv1/conv/Conv_output_0.1_96_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x4931093bc034f9487f0aa5ad94109eb4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/m/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.8/m.0/m/m.0/Add]"
+},{
+  "Name": "/model.8/m.0/m/m.1/cv1/conv/Conv_myl0_56",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/m/m.1/cv1/conv/Conv_output_0.1_96_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_97_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.1/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_57",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_97_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/m.0/m/m.1/cv2/conv/Conv_output_0.1_98_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x4ca74bfdfad631a3882cccc4ecbf1593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.1/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/m/m.1/cv1/act/Mul]"
+},{
+  "Name": "/model.8/m.0/m/m.1/cv2/conv/Conv_myl0_58",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/m/m.1/cv2/conv/Conv_output_0.1_98_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_99_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.1/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_59",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55268_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xe401ad92764dbe98788e79ef9c7018ae",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/cv2/act/Mul]"
+},{
+  "Name": "__myl_SiluAdd_myl0_60",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/m/m.1/cv1/conv/Conv_output_0.1_96_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_99_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x324f30413738543b3a6f13dfca4e154f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/m/m.1/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/m/m.1/cv2/act/Mul]\u001f[ONNX Layer: /model.8/m.0/m/m.1/Add]"
+},{
+  "Name": "/model.8/m.0/cv3/conv/Conv_myl0_61",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_101_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize256x64x32_stage3_warpsize4x1x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/cv3/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_62",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_101_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x59647107a3d4f7072b6e510fd0eaf146",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/m.0/cv3/act/Sigmoid]\u001f[ONNX Layer: /model.8/m.0/cv3/act/Mul]"
+},{
+  "Name": "__myl_Slic_myl0_63",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_89_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.8/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0x640294578bd0f02bbdcd461f52fbdb86",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/Split]"
+},{
+  "Name": "/model.8/cv2/conv/Conv_myl0_64",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.8/Concat_output_0.1_myl0",
+    "Dimensions": [-1,768,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_104_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_65",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_104_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye55388_concat__mye55390_105_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x126be08ef058a0526d86cfc410cd39a2_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.8/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.8/cv2/act/Mul]"
+},{
+  "Name": "/model.9/cv1/conv/Conv_myl0_66",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__mye55388_concat__mye55390_105_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.9/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16_aligna4_alignc4",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.9/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Move_myl0_67",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.9/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye61450_107_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Move_0xaef40f3e39011a40d13ef2ea437cdb37",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/model.9/m/MaxPool_myl0_68",
+  "LayerType": "maxpool",
+  "Inputs": [
+  {
+    "Name": "__mye61450_107_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_108_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_3_False",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.9/m/MaxPool]"
+},{
+  "Name": "__myl_MoveMove_myl0_69",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_108_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye61458_110_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.9/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MoveMove_0xb35f5154303b2a12e2ba78886cb82db6",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/model.9/m_1/MaxPool_myl0_70",
+  "LayerType": "maxpool",
+  "Inputs": [
+  {
+    "Name": "__mye61458_110_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_111_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_3_False",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.9/m_1/MaxPool]"
+},{
+  "Name": "__myl_MoveMove_myl0_71",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_111_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye61466_113_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.9/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MoveMove_0xb35f5154303b2a12e2ba78886cb82db6",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/model.9/m_2/MaxPool_myl0_72",
+  "LayerType": "maxpool",
+  "Inputs": [
+  {
+    "Name": "__mye61466_113_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_114_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_pooling_coalescedC_NHWC_kMAX_3_False",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.9/m_2/MaxPool]"
+},{
+  "Name": "__myl_Move_myl0_73",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_114_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.9/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Move_0xc843b32108d826248609df35b8a212ac",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "/model.9/cv2/conv/Conv_myl0_74",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.9/Concat_output_0.1_myl0",
+    "Dimensions": [-1,1024,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_116_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.9/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_75",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55388_concat__mye55390_105_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_116_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/cv1/conv/Conv_output_0.1_117_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x93f173acf0ffe413b4954743fb69391d_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.9/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.9/cv2/act/Mul]\u001f[ONNX Layer: /model.9/Add]"
+},{
+  "Name": "/model.10/cv1/conv/Conv_myl0_76",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.10/cv1/conv/Conv_output_0.1_117_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_118_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlicSlic_myl0_77",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_118_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_120_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_119_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlicSlic_0x36e348d04373df066fc5d146d7aa758c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.10/cv1/act/Mul]\u001f[ONNX Layer: /model.10/Split]"
+},{
+  "Name": "/model.10/m/m.0/attn/qkv/conv/Conv_myl0_78",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_119_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_121_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/qkv/conv/Conv]"
+},{
+  "Name": "__myl_ReshTranSlic_myl0_79",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_121_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Split_output_2.1_myl0",
+    "Dimensions": [-1,4,64,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_124_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_123_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranSlic_0xafe9123ec0d2415fd61ea4eff635713e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/Reshape]\u001f[ONNX Layer: /model.10/m/m.0/attn/Split]"
+},{
+  "Name": "__myl_Slic_myl0_80",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_124_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Split_output_1.1_myl0",
+    "Dimensions": [-1,4,32,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0xfc3b6d4cf36c909ae1083543ea3759e3",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_SlicTran_myl0_81",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_123_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Transpose_first_transpose_output.1_myl0",
+    "Dimensions": [-1,4,400,32],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SlicTran_0xe2378c1aa431817e310b60bd3904a9ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/Split]\u001f[ONNX Layer: /model.10/m/m.0/attn/Transpose]"
+},{
+  "Name": "/model.10/m/m.0/attn/MatMul_myl0_82",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Transpose_first_transpose_output.1_myl0",
+    "Dimensions": [-1,400,32],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.10/m/m.0/attn/Split_output_1.1_myl0",
+    "Dimensions": [-1,32,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye51318_myl0",
+    "Dimensions": [-1,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x64x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/MatMul]\u001f[ONNX Layer: /model.10/m/m.0/attn/Mul_1]"
+},{
+  "Name": "__myl_MaxrSubExpSum_myl0_83",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye51318_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye51318_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_129_myl0",
+    "Dimensions": [-1,4,400,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_128_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MaxrSubExpSum_0x990347180c211729faedaf796145c981_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/Softmax]"
+},{
+  "Name": "__myl_DivMulTran_myl0_84",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_129_myl0",
+    "Dimensions": [-1,4,400,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_128_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "ONNXTRT_ShapeShuffle_96 + /model.10/m/m.0/attn/Transpose_1_first_transpose_output.1_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_DivMulTran_0xe331bc31a882197a75e041fef7c0cb1a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/Softmax]\u001f[ONNX Layer: /model.10/m/m.0/attn/Transpose_1]"
+},{
+  "Name": "/model.10/m/m.0/attn/MatMul_1_myl0_85",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Split_output_2.1_myl0",
+    "Dimensions": [-1,64,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "ONNXTRT_ShapeShuffle_96 + /model.10/m/m.0/attn/Transpose_1_first_transpose_output.1_myl0",
+    "Dimensions": [-1,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_132_myl0",
+    "Dimensions": [-1,64,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/MatMul_1]"
+},{
+  "Name": "__myl_TranResh_myl0_86",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_132_myl0",
+    "Dimensions": [-1,64,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Add_output_0.1_133_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_TranResh_0xf57cf6156967962f9d85f72cf7aefebe",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/Reshape_1]"
+},{
+  "Name": "__myl_MoveResh_myl0_87",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Split_output_2.1_myl0",
+    "Dimensions": [-1,4,64,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Add_output_0.1_131_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MoveResh_0x30d0155e06a14590ec2d7a7fbdf8bbf6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/Reshape_2]"
+},{
+  "Name": "/model.10/m/m.0/attn/pe/conv/Conv_myl0_88",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/attn/Add_output_0.1_131_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.10/m/m.0/attn/Add_output_0.1_133_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/Add_output_0.1_134_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_fprop_conv3d_c1_k1_f16f16_f16_f16_ndhwcktrsc_ndhwc_tilesize64x16_threadsize64x2_general_alignC8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/pe/conv/Conv]\u001f[ONNX Layer: /model.10/m/m.0/attn/Add]"
+},{
+  "Name": "/model.10/m/m.0/attn/proj/conv/Conv_myl0_89",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/Add_output_0.1_134_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_119_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/ffn/ffn.0/conv/Conv_output_0.1_135_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16_aACCESS",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/attn/proj/conv/Conv]\u001f[ONNX Layer: /model.10/m/m.0/Add]"
+},{
+  "Name": "/model.10/m/m.0/ffn/ffn.0/conv/Conv_myl0_90",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/ffn/ffn.0/conv/Conv_output_0.1_135_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_136_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/ffn/ffn.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_91",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_136_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/m/m.0/Add_1_output_0.1_137_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x126be08ef058a0526d86cfc410cd39a2_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/ffn/ffn.0/act/Sigmoid]\u001f[ONNX Layer: /model.10/m/m.0/ffn/ffn.0/act/Mul]"
+},{
+  "Name": "/model.10/m/m.0/ffn/ffn.1/conv/Conv_myl0_92",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.10/m/m.0/Add_1_output_0.1_137_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.10/m/m.0/ffn/ffn.0/conv/Conv_output_0.1_135_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_138_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/m/m.0/ffn/ffn.1/conv/Conv]\u001f[ONNX Layer: /model.10/m/m.0/Add_1]"
+},{
+  "Name": "__myl_Conc_myl0_93",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_120_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_138_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.10/cv2/conv/Conv_output_0.1_139_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Conc_0x903ec17ac85430f9a71d2b8121b6777c_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/Concat]"
+},{
+  "Name": "/model.10/cv2/conv/Conv_myl0_94",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.10/cv2/conv/Conv_output_0.1_139_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_140_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_95",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_140_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.21/Concat_output_0.1_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x81b06a3357acda4adc0abf59e91aabbe_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.10/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.10/cv2/act/Mul]"
+},{
+  "Name": "__myl_MoveResi_myl0_96",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.21/Concat_output_0.1_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.12/Concat_output_0.1_myl0",
+    "Dimensions": [-1,512,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MoveResi_0xeacab8bcdef2bb6d26bba717664b28e8_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.11/Resize]"
+},{
+  "Name": "/model.13/cv1/conv/Conv_myl0_97",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.12/Concat_output_0.1_myl0",
+    "Dimensions": [-1,768,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_143_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x256x32_stage3_warpsize2x4x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_98",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_143_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_145_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0x07afed4fcafd7d4bb9a7ef1ba287206f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.13/cv1/act/Mul]\u001f[ONNX Layer: /model.13/Split]"
+},{
+  "Name": "/model.13/m.0/cv2/conv/Conv+/model.13/m.0/cv1/conv/Conv_myl0_99",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye55247_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/cv2/conv/Conv]\u001f[ONNX Layer: /model.13/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_100",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55247_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/m.0/m/m.0/cv1/conv/Conv_output_0.1_148_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7ef7aa5806364075b6ea01a6d07f6a7d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.13/m.0/m/m.0/cv1/conv/Conv_myl0_101",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/m/m.0/cv1/conv/Conv_output_0.1_148_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_149_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_102",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_149_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/m.0/m/m.0/cv2/conv/Conv_output_0.1_150_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xdc8244b6a6a5a63d6f29dbe2d1098292",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/m/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.13/m.0/m/m.0/cv2/conv/Conv_myl0_103",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/m/m.0/cv2/conv/Conv_output_0.1_150_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_151_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_104",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/m/m.0/cv1/conv/Conv_output_0.1_148_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_151_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/m.0/m/m.1/cv1/conv/Conv_output_0.1_152_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x82105f27da3e04e276a165d402b0ddc2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/m/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.13/m.0/m/m.0/Add]"
+},{
+  "Name": "/model.13/m.0/m/m.1/cv1/conv/Conv_myl0_105",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/m/m.1/cv1/conv/Conv_output_0.1_152_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_153_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.1/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_106",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_153_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/m.0/m/m.1/cv2/conv/Conv_output_0.1_154_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xdc8244b6a6a5a63d6f29dbe2d1098292",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.1/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/m/m.1/cv1/act/Mul]"
+},{
+  "Name": "/model.13/m.0/m/m.1/cv2/conv/Conv_myl0_107",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/m/m.1/cv2/conv/Conv_output_0.1_154_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_155_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.1/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_108",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55247_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x916039dd742a4c677bb52f451bc1ca88",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/cv2/act/Mul]"
+},{
+  "Name": "__myl_SiluAdd_myl0_109",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/m/m.1/cv1/conv/Conv_output_0.1_152_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_155_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x02372b6cbd0737a5363e2d9fb52db374",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/m/m.1/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/m/m.1/cv2/act/Mul]\u001f[ONNX Layer: /model.13/m.0/m/m.1/Add]"
+},{
+  "Name": "/model.13/m.0/cv3/conv/Conv_myl0_110",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_157_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/cv3/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_111",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_157_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7226c7dab0807af744b182519a21621f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/m.0/cv3/act/Sigmoid]\u001f[ONNX Layer: /model.13/m.0/cv3/act/Mul]"
+},{
+  "Name": "__myl_Slic_myl0_112",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_145_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.13/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0x711c5b23ad008c1d3198d7b82ef67b8c_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/Split]"
+},{
+  "Name": "/model.13/cv2/conv/Conv_myl0_113",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.13/Concat_output_0.1_myl0",
+    "Dimensions": [-1,384,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_160_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize256x128x32_stage3_warpsize4x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_114",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_160_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.18/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x38c39ad00fb7f6636fac131550f5181a_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.13/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.13/cv2/act/Mul]"
+},{
+  "Name": "__myl_MoveResi_myl0_115",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.18/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.15/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MoveResi_0x524aed8b6a7fbe5923a663fcb8c4e1a3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.14/Resize]"
+},{
+  "Name": "/model.16/cv1/conv/Conv_myl0_116",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.15/Concat_output_0.1_myl0",
+    "Dimensions": [-1,512,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_163_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_117",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_163_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_165_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0x4c66c26fb8dada6140965e4905722130_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.16/cv1/act/Mul]\u001f[ONNX Layer: /model.16/Split]"
+},{
+  "Name": "/model.16/m.0/cv2/conv/Conv+/model.16/m.0/cv1/conv/Conv_myl0_118",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye55226_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/cv2/conv/Conv]\u001f[ONNX Layer: /model.16/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_119",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55226_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/m.0/m/m.0/cv1/conv/Conv_output_0.1_168_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x710683c74a29d0ee1108e599ceae016c_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.16/m.0/m/m.0/cv1/conv/Conv_myl0_120",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/m/m.0/cv1/conv/Conv_output_0.1_168_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_169_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_121",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_169_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/m.0/m/m.0/cv2/conv/Conv_output_0.1_170_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xd2f4605f7ac0cee100a0b889cd86a708_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/m/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.16/m.0/m/m.0/cv2/conv/Conv_myl0_122",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/m/m.0/cv2/conv/Conv_output_0.1_170_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_171_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_123",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/m/m.0/cv1/conv/Conv_output_0.1_168_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_171_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/m.0/m/m.1/cv1/conv/Conv_output_0.1_172_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x07ba403709a38ba679ead83656b6b118_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/m/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.16/m.0/m/m.0/Add]"
+},{
+  "Name": "/model.16/m.0/m/m.1/cv1/conv/Conv_myl0_124",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/m/m.1/cv1/conv/Conv_output_0.1_172_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_173_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.1/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_125",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_173_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/m.0/m/m.1/cv2/conv/Conv_output_0.1_174_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xd2f4605f7ac0cee100a0b889cd86a708_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.1/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/m/m.1/cv1/act/Mul]"
+},{
+  "Name": "/model.16/m.0/m/m.1/cv2/conv/Conv_myl0_126",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/m/m.1/cv2/conv/Conv_output_0.1_174_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_175_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.1/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_127",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55226_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x2e83efd677b81d08fe68b9968dde00b9_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/cv2/act/Mul]"
+},{
+  "Name": "__myl_SiluAdd_myl0_128",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/m/m.1/cv1/conv/Conv_output_0.1_172_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_175_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x4a8c7ef9e20cf85f79f63c6496e4a1d6_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/m/m.1/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/m/m.1/cv2/act/Mul]\u001f[ONNX Layer: /model.16/m.0/m/m.1/Add]"
+},{
+  "Name": "/model.16/m.0/cv3/conv/Conv_myl0_129",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_177_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize128x64x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/cv3/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_130",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_177_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x9b48c09f2dab8746829982899f456118_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/m.0/cv3/act/Sigmoid]\u001f[ONNX Layer: /model.16/m.0/cv3/act/Mul]"
+},{
+  "Name": "__myl_Slic_myl0_131",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_165_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.16/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0xe6a8b85867ef8fbad0c7fd725be3113f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/Split]"
+},{
+  "Name": "/model.16/cv2/conv/Conv_myl0_132",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.16/Concat_output_0.1_myl0",
+    "Dimensions": [-1,192,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_180_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_133",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_180_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.17/conv/Conv_output_0.1_181_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x408ef1e322dbc0b90704ce6d1a1a32d3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.16/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.16/cv2/act/Mul]"
+},{
+  "Name": "/model.17/conv/Conv_myl0_134",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.17/conv/Conv_output_0.1_181_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_191_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.17/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_135",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_191_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.18/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7226c7dab0807af744b182519a21621f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.17/act/Sigmoid]\u001f[ONNX Layer: /model.17/act/Mul]"
+},{
+  "Name": "/model.19/cv1/conv/Conv_myl0_136",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.18/Concat_output_0.1_myl0",
+    "Dimensions": [-1,384,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_193_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize256x128x32_stage3_warpsize4x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlic_myl0_137",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_193_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_195_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlic_0x07afed4fcafd7d4bb9a7ef1ba287206f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.19/cv1/act/Mul]\u001f[ONNX Layer: /model.19/Split]"
+},{
+  "Name": "/model.19/m.0/cv2/conv/Conv+/model.19/m.0/cv1/conv/Conv_myl0_138",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye55205_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/cv2/conv/Conv]\u001f[ONNX Layer: /model.19/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_139",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55205_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/m.0/m/m.0/cv1/conv/Conv_output_0.1_198_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7ef7aa5806364075b6ea01a6d07f6a7d",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.19/m.0/m/m.0/cv1/conv/Conv_myl0_140",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/m/m.0/cv1/conv/Conv_output_0.1_198_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_199_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_141",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_199_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/m.0/m/m.0/cv2/conv/Conv_output_0.1_200_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xdc8244b6a6a5a63d6f29dbe2d1098292",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/m/m.0/cv1/act/Mul]"
+},{
+  "Name": "/model.19/m.0/m/m.0/cv2/conv/Conv_myl0_142",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/m/m.0/cv2/conv/Conv_output_0.1_200_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_201_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_143",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/m/m.0/cv1/conv/Conv_output_0.1_198_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_201_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/m.0/m/m.1/cv1/conv/Conv_output_0.1_202_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x82105f27da3e04e276a165d402b0ddc2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/m/m.0/cv2/act/Mul]\u001f[ONNX Layer: /model.19/m.0/m/m.0/Add]"
+},{
+  "Name": "/model.19/m.0/m/m.1/cv1/conv/Conv_myl0_144",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/m/m.1/cv1/conv/Conv_output_0.1_202_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_203_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.1/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_145",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_203_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/m.0/m/m.1/cv2/conv/Conv_output_0.1_204_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xdc8244b6a6a5a63d6f29dbe2d1098292",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.1/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/m/m.1/cv1/act/Mul]"
+},{
+  "Name": "/model.19/m.0/m/m.1/cv2/conv/Conv_myl0_146",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/m/m.1/cv2/conv/Conv_output_0.1_204_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_205_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.1/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_147",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye55205_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x916039dd742a4c677bb52f451bc1ca88",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/cv2/act/Mul]"
+},{
+  "Name": "__myl_SiluAdd_myl0_148",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/m/m.1/cv1/conv/Conv_output_0.1_202_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_205_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,64,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0x02372b6cbd0737a5363e2d9fb52db374",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/m/m.1/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/m/m.1/cv2/act/Mul]\u001f[ONNX Layer: /model.19/m.0/m/m.1/Add]"
+},{
+  "Name": "/model.19/m.0/cv3/conv/Conv_myl0_149",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/m.0/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_207_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/cv3/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_150",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_207_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x7226c7dab0807af744b182519a21621f_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/m.0/cv3/act/Sigmoid]\u001f[ONNX Layer: /model.19/m.0/cv3/act/Mul]"
+},{
+  "Name": "__myl_Slic_myl0_151",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_195_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.19/Concat_output_0.1_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0x711c5b23ad008c1d3198d7b82ef67b8c_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/Split]"
+},{
+  "Name": "/model.19/cv2/conv/Conv_myl0_152",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.19/Concat_output_0.1_myl0",
+    "Dimensions": [-1,384,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_210_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize256x128x32_stage3_warpsize4x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluMove_myl0_153",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_210_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.0/conv/Conv_output_0.1_212_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_211_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluMove_0x3cd60e69f6d1ad5a3b406e5cfff4c990",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.19/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.19/cv2/act/Mul]"
+},{
+  "Name": "/model.20/conv/Conv_myl0_154",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_211_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_222_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.20/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_155",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_222_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.21/Concat_output_0.1_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x59647107a3d4f7072b6e510fd0eaf146",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.20/act/Sigmoid]\u001f[ONNX Layer: /model.20/act/Mul]"
+},{
+  "Name": "/model.22/cv1/conv/Conv_myl0_156",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.21/Concat_output_0.1_myl0",
+    "Dimensions": [-1,768,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_224_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/cv1/conv/Conv]"
+},{
+  "Name": "__myl_SiluSlicSlic_myl0_157",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_224_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_226_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_225_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluSlicSlic_0x36e348d04373df066fc5d146d7aa758c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.22/cv1/act/Mul]\u001f[ONNX Layer: /model.22/Split]"
+},{
+  "Name": "/model.22/m.0/m.0.0/cv1/conv/Conv_myl0_158",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_225_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_227_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16_aACCESS",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.0/cv1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_159",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_227_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.0/cv2/conv/Conv_output_0.1_228_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x4ca74bfdfad631a3882cccc4ecbf1593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.0/cv1/act/Sigmoid]\u001f[ONNX Layer: /model.22/m.0/m.0.0/cv1/act/Mul]"
+},{
+  "Name": "/model.22/m.0/m.0.0/cv2/conv/Conv_myl0_160",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.0/cv2/conv/Conv_output_0.1_228_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_229_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x32_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.0/cv2/conv/Conv]"
+},{
+  "Name": "__myl_SiluAdd_myl0_161",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_225_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_229_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_output_0.1_230_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SiluAdd_0xd48b28e66eb5e329f6cfc9567dca81b9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.0/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.22/m.0/m.0.0/cv2/act/Mul]\u001f[ONNX Layer: /model.22/m.0/m.0.0/Add]"
+},{
+  "Name": "/model.22/m.0/m.0.1/attn/qkv/conv/Conv_myl0_162",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_output_0.1_230_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_231_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/qkv/conv/Conv]"
+},{
+  "Name": "__myl_ReshTranSlic_myl0_163",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_231_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Split_output_2.1_myl0",
+    "Dimensions": [-1,4,64,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_234_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_233_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ReshTranSlic_0xafe9123ec0d2415fd61ea4eff635713e",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/Reshape]\u001f[ONNX Layer: /model.22/m.0/m.0.1/attn/Split]"
+},{
+  "Name": "__myl_Slic_myl0_164",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_234_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Split_output_1.1_myl0",
+    "Dimensions": [-1,4,32,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Slic_0xfc3b6d4cf36c909ae1083543ea3759e3",
+  "StreamId": 0,
+  "Metadata": ""
+},{
+  "Name": "__myl_SlicTran_myl0_165",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_233_myl0",
+    "Dimensions": [-1,4,128,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Transpose_first_transpose_output.1_myl0",
+    "Dimensions": [-1,4,400,32],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SlicTran_0xe2378c1aa431817e310b60bd3904a9ea",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/Split]\u001f[ONNX Layer: /model.22/m.0/m.0.1/attn/Transpose]"
+},{
+  "Name": "/model.22/m.0/m.0.1/attn/MatMul_myl0_166",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Transpose_first_transpose_output.1_myl0",
+    "Dimensions": [-1,400,32],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Split_output_1.1_myl0",
+    "Dimensions": [-1,32,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye51376_myl0",
+    "Dimensions": [-1,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_nn_n_tilesize96x64x32_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/MatMul]\u001f[ONNX Layer: /model.22/m.0/m.0.1/attn/Mul_1]"
+},{
+  "Name": "__myl_MaxrSubExpSum_myl0_167",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__mye51376_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__mye51376_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_239_myl0",
+    "Dimensions": [-1,4,400,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_238_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MaxrSubExpSum_0x990347180c211729faedaf796145c981_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/Softmax]"
+},{
+  "Name": "__myl_DivMulTran_myl0_168",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_239_myl0",
+    "Dimensions": [-1,4,400,1],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_238_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "ONNXTRT_ShapeShuffle_189 + /model.22/m.0/m.0.1/attn/Transpose_1_first_transpose_output.1_myl0",
+    "Dimensions": [-1,4,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_DivMulTran_0xe331bc31a882197a75e041fef7c0cb1a",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/Softmax]\u001f[ONNX Layer: /model.22/m.0/m.0.1/attn/Transpose_1]"
+},{
+  "Name": "/model.22/m.0/m.0.1/attn/MatMul_1_myl0_169",
+  "LayerType": "gemm",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Split_output_2.1_myl0",
+    "Dimensions": [-1,64,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "ONNXTRT_ShapeShuffle_189 + /model.22/m.0/m.0.1/attn/Transpose_1_first_transpose_output.1_myl0",
+    "Dimensions": [-1,400,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_242_myl0",
+    "Dimensions": [-1,64,400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_nn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/MatMul_1]"
+},{
+  "Name": "__myl_TranResh_myl0_170",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_242_myl0",
+    "Dimensions": [-1,64,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Add_output_0.1_243_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_TranResh_0xf57cf6156967962f9d85f72cf7aefebe",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/Reshape_1]"
+},{
+  "Name": "__myl_MoveResh_myl0_171",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Split_output_2.1_myl0",
+    "Dimensions": [-1,4,64,400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Add_output_0.1_241_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_MoveResh_0x30d0155e06a14590ec2d7a7fbdf8bbf6",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/Reshape_2]"
+},{
+  "Name": "/model.22/m.0/m.0.1/attn/pe/conv/Conv_myl0_172",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Add_output_0.1_241_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.22/m.0/m.0.1/attn/Add_output_0.1_243_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_output_0.1_244_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_fprop_conv3d_c1_k1_f16f16_f16_f16_ndhwcktrsc_ndhwc_tilesize64x16_threadsize64x2_general_alignC8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/pe/conv/Conv]\u001f[ONNX Layer: /model.22/m.0/m.0.1/attn/Add]"
+},{
+  "Name": "/model.22/m.0/m.0.1/attn/proj/conv/Conv_myl0_173",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_output_0.1_244_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_output_0.1_230_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/ffn/ffn.0/conv/Conv_output_0.1_245_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x1x2_g1_tensor16x8x16_aACCESS",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/attn/proj/conv/Conv]\u001f[ONNX Layer: /model.22/m.0/m.0.1/Add]"
+},{
+  "Name": "/model.22/m.0/m.0.1/ffn/ffn.0/conv/Conv_myl0_174",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/ffn/ffn.0/conv/Conv_output_0.1_245_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_246_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x128x64_stage3_warpsize2x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/ffn/ffn.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_175",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_246_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_1_output_0.1_247_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x126be08ef058a0526d86cfc410cd39a2_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/ffn/ffn.0/act/Sigmoid]\u001f[ONNX Layer: /model.22/m.0/m.0.1/ffn/ffn.0/act/Mul]"
+},{
+  "Name": "/model.22/m.0/m.0.1/ffn/ffn.1/conv/Conv_myl0_176",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/m.0/m.0.1/Add_1_output_0.1_247_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.22/m.0/m.0.1/ffn/ffn.0/conv/Conv_output_0.1_245_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_248_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/m.0/m.0.1/ffn/ffn.1/conv/Conv]\u001f[ONNX Layer: /model.22/m.0/m.0.1/Add_1]"
+},{
+  "Name": "__myl_Conc_myl0_177",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_226_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_225_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_248_myl0",
+    "Dimensions": [-1,256,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.22/cv2/conv/Conv_output_0.1_249_myl0",
+    "Dimensions": [-1,768,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Conc_0x4c16a181d9004b7bcbeb5a174cd6f846_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/Concat]"
+},{
+  "Name": "/model.22/cv2/conv/Conv_myl0_178",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.22/cv2/conv/Conv_output_0.1_249_myl0",
+    "Dimensions": [-1,768,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_250_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x128x32_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/cv2/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_179",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_250_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.0/conv/Conv_output_0.1_251_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x126be08ef058a0526d86cfc410cd39a2_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.22/cv2/act/Sigmoid]\u001f[ONNX Layer: /model.22/cv2/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.0/conv/Conv_myl0_180",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.0/conv/Conv_output_0.1_251_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_252_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_convolution_depthwiseHMMA_FP16NHWCx8_TR3_TS3_STRIDEH1_STRIDEW1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_181",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_252_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.1/conv/Conv_output_0.1_253_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x126be08ef058a0526d86cfc410cd39a2_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.1/conv/Conv_myl0_182",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.1/conv/Conv_output_0.1_253_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_254_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_183",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_254_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.0/conv/Conv_output_0.1_255_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x4ca74bfdfad631a3882cccc4ecbf1593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.0/one2one_cv3.2.0.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.0/conv/Conv_myl0_184",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.0/conv/Conv_output_0.1_255_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_256_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_convolution_depthwiseHMMA_FP16NHWCx8_TR3_TS3_STRIDEH1_STRIDEW1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_185",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_256_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.1/conv/Conv_output_0.1_257_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x4ca74bfdfad631a3882cccc4ecbf1593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.1/conv/Conv_myl0_186",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.1/conv/Conv_output_0.1_257_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_258_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f32_f32_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_187",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_258_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0.1_259_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x4ca74bfdfad631a3882cccc4ecbf1593",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.1/one2one_cv3.2.1.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_myl0_188",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0.1_259_myl0",
+    "Dimensions": [-1,128,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0.1_myl0",
+    "Dimensions": [-1,80,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x64x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.2/one2one_cv3.2.2/Conv]"
+},{
+  "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.0/conv/Conv_myl0_189",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.0/conv/Conv_output_0.1_251_myl0",
+    "Dimensions": [-1,512,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_261_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x32x64_stage5_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_190",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_261_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.1/conv/Conv_output_0.1_262_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x9672f279e75876f3c57b498a4b8ea276",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.1/conv/Conv_myl0_191",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.1/conv/Conv_output_0.1_262_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_263_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize64x64x64_stage4_warpsize2x2x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_192",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_263_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_output_0.1_264_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x9672f279e75876f3c57b498a4b8ea276",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_myl0_193",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv2.2/one2one_cv2.2.2/Conv_output_0.1_264_myl0",
+    "Dimensions": [-1,32,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_265_myl0",
+    "Dimensions": [-1,4,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x16x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna4_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.2/one2one_cv2.2.2/Conv]"
+},{
+  "Name": "/model.23/one2one_cv2.1/one2one_cv2.1.0/conv/Conv_myl0_194",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_211_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_271_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_195",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_271_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv2.1/one2one_cv2.1.1/conv/Conv_output_0.1_272_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x77fca0969179f15b888736f46362a2d8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv2.1/one2one_cv2.1.1/conv/Conv_myl0_196",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv2.1/one2one_cv2.1.1/conv/Conv_output_0.1_272_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_273_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x16_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna4_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_197",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_273_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye63404_274_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x77fca0969179f15b888736f46362a2d8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv2.1/one2one_cv2.1.2/Conv_myl0_198",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__mye63404_274_myl0",
+    "Dimensions": [-1,32,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_275_myl0",
+    "Dimensions": [-1,8,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.2/Conv]"
+},{
+  "Name": "/model.23/one2one_cv2.0/one2one_cv2.0.0/conv/Conv_myl0_199",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.17/conv/Conv_output_0.1_181_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_266_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16_t1r3s3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_200",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_266_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv2.0/one2one_cv2.0.1/conv/Conv_output_0.1_267_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xd2f4605f7ac0cee100a0b889cd86a708_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv2.0/one2one_cv2.0.1/conv/Conv_myl0_201",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv2.0/one2one_cv2.0.1/conv/Conv_output_0.1_267_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_268_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x32x64_stage1_warpsize4x1x1_g1_tensor16x8x16_aligna8_alignc8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_202",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_268_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__mye63360_269_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xd2f4605f7ac0cee100a0b889cd86a708_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv2.0/one2one_cv2.0.2/Conv_myl0_203",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "__mye63360_269_myl0",
+    "Dimensions": [-1,32,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_270_myl0",
+    "Dimensions": [-1,8,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x32x32_stage4_warpsize4x1x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.2/Conv]"
+},{
+  "Name": "__myl_SlicReshSlicReshReshConcSlicSlic_myl0_204",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_275_myl0",
+    "Dimensions": [-1,8,40,40],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_270_myl0",
+    "Dimensions": [-1,8,80,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_265_myl0",
+    "Dimensions": [-1,4,20,20],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_277_myl0",
+    "Dimensions": [-1,2,8400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_276_myl0",
+    "Dimensions": [-1,2,8400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_SlicReshSlicReshReshConcSlicSlic_0xb9616f7b8976a89be4b3a94ddb16d40c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/Reshape_2]\u001f[ONNX Layer: /model.23/one2one_cv2.0/one2one_cv2.0.2/Conv]\u001f[ONNX Layer: /model.23/Reshape]\u001f[ONNX Layer: /model.23/Slice]\u001f[ONNX Layer: /model.23/Slice_1]\u001f[ONNX Layer: /model.23/Concat_3]\u001f[ONNX Layer: /model.23/Reshape_1]\u001f[ONNX Layer: /model.23/one2one_cv2.1/one2one_cv2.1.2/Conv]"
+},{
+  "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.0/conv/Conv_myl0_205",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.0/conv/Conv_output_0.1_212_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_213_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_fprop_conv2d_c1_k1_f16f16_f16_f16_nchwkcrs_nchw_tilesize10x10x8_threadsize2x2_r3s3_u1v1_xcorr_zerobeta",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_206",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_213_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.1/conv/Conv_output_0.1_214_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x912348f5e77669cc20243778b2923dfb",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.1/conv/Conv_myl0_207",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.1/conv/Conv_output_0.1_214_myl0",
+    "Dimensions": [-1,256,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_215_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x128x32_stage5_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_208",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_215_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.0/conv/Conv_output_0.1_216_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xad106c5076189fab06591223129aaa8d_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.0/one2one_cv3.1.0.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.0/conv/Conv_myl0_209",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.0/conv/Conv_output_0.1_216_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_217_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_fprop_conv3d_c1_k1_f16f16_f16_f16_ndhwcktrsc_ndhwc_tilesize64x16_threadsize64x2_general_alignC8",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_210",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_217_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.1/conv/Conv_output_0.1_218_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xad106c5076189fab06591223129aaa8d_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.1/conv/Conv_myl0_211",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.1/conv/Conv_output_0.1_218_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_219_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize64x64x64_stage4_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_212",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_219_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0.1_220_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0xad106c5076189fab06591223129aaa8d_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.1/one2one_cv3.1.1.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_myl0_213",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0.1_220_myl0",
+    "Dimensions": [-1,128,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0.1_myl0",
+    "Dimensions": [-1,80,40,40],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize128x64x64_stage3_warpsize2x2x1_g1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.1/one2one_cv3.1.2/Conv]"
+},{
+  "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.0/conv/Conv_myl0_214",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.17/conv/Conv_output_0.1_181_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_182_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_convolution_depthwiseHMMA_FP16NHWCx8_TR3_TS3_STRIDEH1_STRIDEW1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_215",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_182_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.1/conv/Conv_output_0.1_183_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x408ef1e322dbc0b90704ce6d1a1a32d3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.1/conv/Conv_myl0_216",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.1/conv/Conv_output_0.1_183_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_184_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_217",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_184_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.0/conv/Conv_output_0.1_185_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x408ef1e322dbc0b90704ce6d1a1a32d3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.0/one2one_cv3.0.0.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.0/conv/Conv_myl0_218",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.0/conv/Conv_output_0.1_185_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_186_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm50_xmma_convolution_depthwiseHMMA_FP16NHWCx8_TR3_TS3_STRIDEH1_STRIDEW1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.0/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_219",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_186_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.1/conv/Conv_output_0.1_187_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x408ef1e322dbc0b90704ce6d1a1a32d3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.0/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.0/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.1/conv/Conv_myl0_220",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.1/conv/Conv_output_0.1_187_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_188_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_fprop_implicit_gemm_f16f16_f16f16_f16_nhwckrsc_nhwc_tilesize256x128x32_stage3_warpsize4x2x1_g1_tensor16x8x16_simple_t1r1s1",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.1/conv/Conv]"
+},{
+  "Name": "__myl_Silu_myl0_221",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_188_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0.1_189_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_Silu_0x408ef1e322dbc0b90704ce6d1a1a32d3_vec",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.1/act/Sigmoid]\u001f[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.1/one2one_cv3.0.1.1/act/Mul]"
+},{
+  "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_myl0_222",
+  "LayerType": "correlation",
+  "Inputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0.1_189_myl0",
+    "Dimensions": [-1,128,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0.1_myl0",
+    "Dimensions": [-1,80,80,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "sm80_xmma_gemm_f16f16_f16f16_f16_tn_n_tilesize128x128x64_stage3_warpsize2x2x1_tensor16x8x16",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/one2one_cv3.0/one2one_cv3.0.2/Conv]"
+},{
+  "Name": "__myl_IotaCastCastAddReshReplReshReshReplReshConcReshIotaCastCastAddReshReplReshReshReplReshConcEtc_myl0_223",
+  "LayerType": "kgen",
+  "Inputs": [],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_278_myl0",
+    "Dimensions": [2,8400],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_IotaCastCastAddReshReplReshReshReplReshConcReshIotaCastCastAddReshReplReshReshReplReshConcEtc_0xaec8e225164def5cb04d54def1338973",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/Reshape_16]\u001e[ONNX Layer: /model.23/Reshape_18]\u001f[ONNX Layer: /model.23/Range_3]\u001f[ONNX Layer: /model.23/Add_3]\u001f[ONNX Layer: /model.23/Reshape_12]\u001e[ONNX Layer: /model.23/Reshape_14]\u001f[ONNX Layer: /model.23/Reshape_6]\u001e[ONNX Layer: /model.23/Reshape_8]\u001f[ONNX Layer: /model.23/Expand_5]\u001f[ONNX Layer: /model.23/Unsqueeze_12]\u001f[ONNX Layer: /model.23/Concat_21]\u001f[ONNX Layer: /model.23/Reshape_20]\u001f[ONNX Layer: /model.23/Expand_2]\u001f[ONNX Layer: /model.23/Unsqueeze_10]\u001f[ONNX Layer: /model.23/Expand_1]\u001f[ONNX Layer: /model.23/Unsqueeze_6]\u001f[ONNX Layer: /model.23/Concat_11]\u001f[ONNX Layer: /model.23/Reshape_10]\u001f[ONNX Layer: /model.23/Transpose]\u001e[ONNX Layer: /model.23/Unsqueeze_15]\u001f[ONNX Layer: /model.23/Concat_23]\u001f[ONNX Layer: /model.23/Unsqueeze_7]\u001f[ONNX Layer: /model.23/Expand]\u001f[ONNX Layer: /model.23/Reshape_15]\u001f[ONNX Layer: /model.23/Concat_16]\u001f[ONNX Layer: /model.23/Unsqueeze_9]\u001f[ONNX Layer: /model.23/Expand_3]\u001f[ONNX Layer: /model.23/Unsqueeze_13]\u001f[ONNX Layer: /model.23/Expand_4]\u001f[ONNX Layer: /model.23/Reshape_7]\u001e[ONNX Layer: /model.23/Reshape_9]\u001f[ONNX Layer: /model.23/Add_1]\u001f[ONNX Layer: /model.23/Range_1]\u001f[ONNX Layer: /model.23/Reshape_11]\u001e[ONNX Layer: /model.23/Reshape_13]\u001f[ONNX Layer: /model.23/Reshape_17]\u001e[ONNX Layer: /model.23/Reshape_19]\u001f[ONNX Layer: /model.23/Add_5]\u001f[ONNX Layer: /model.23/Range_5]"
+},{
+  "Name": "__myl_ConcSigmReshAddSubConcMulConcTranSlicMaxrReshSlic_myl0_224",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_277_myl0",
+    "Dimensions": [-1,2,8400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.23/one2one_cv3.0/one2one_cv3.0.2/Conv_output_0.1_myl0",
+    "Dimensions": [-1,80,6400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.23/one2one_cv3.1/one2one_cv3.1.2/Conv_output_0.1_myl0",
+    "Dimensions": [-1,80,1600],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "/model.23/one2one_cv3.2/one2one_cv3.2.2/Conv_output_0.1_myl0",
+    "Dimensions": [-1,80,400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_276_myl0",
+    "Dimensions": [-1,2,8400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_278_myl0",
+    "Dimensions": [2,8400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_281_myl0",
+    "Dimensions": [-1,8400],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_280_myl0",
+    "Dimensions": [-1,8400,4],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_279_myl0",
+    "Dimensions": [-1,8400,80],
+    "Format/Datatype": "Half"
+  }],
+  "TacticName": "__myl_ConcSigmReshAddSubConcMulConcTranSlicMaxrReshSlic_0x7b726124cfbedd2a1369209e5d180c7f",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/Transpose]\u001e[ONNX Layer: /model.23/Unsqueeze_15]\u001f[ONNX Layer: /model.23/Sub]\u001f[ONNX Layer: /model.23/Concat_7]\u001f[ONNX Layer: /model.23/Sigmoid]\u001f[ONNX Layer: /model.23/ReduceMax]\u001f[ONNX Layer: /model.23/Split]\u001f[ONNX Layer: /model.23/Transpose_2]\u001f[ONNX Layer: /model.23/Concat_26]\u001f[ONNX Layer: /model.23/Mul_5]\u001f[ONNX Layer: /model.23/Transpose_1]\u001f[ONNX Layer: /model.23/Concat_24]\u001f[ONNX Layer: /model.23/Concat_25]\u001f[ONNX Layer: /model.23/Add_7]"
+},{
+  "Name": "__myl_Topk_myl0_225",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_281_myl0",
+    "Dimensions": [-1,8400],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "/model.23/TopK_output_0.1_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_283_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Topk_0xd88deaf6a7eb896472046c9db56bd9e2",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/TopK]"
+},{
+  "Name": "__myl_CastReshSlicCastReplGathResh_myl0_226",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_279_myl0",
+    "Dimensions": [-1,8400,80],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_283_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Int32"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_285_myl0",
+    "Dimensions": [-1,24000],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_284_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Int64"
+  }],
+  "TacticName": "__myl_CastReshSlicCastReplGathResh_0x4af53119e2c400eaa0eb6f0ebb6ba3f3",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/Flatten]\u001f[ONNX Layer: /model.23/GatherElements]\u001f[ONNX Layer: /model.23/Expand_6]\u001f[ONNX Layer: /model.23/Unsqueeze_16]"
+},{
+  "Name": "__myl_Topk_myl0_227",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_285_myl0",
+    "Dimensions": [-1,24000],
+    "Format/Datatype": "Half"
+  }],
+  "Outputs": [
+  {
+    "Name": "__myln_k_arg__bb1_287_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_286_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Int32"
+  }],
+  "TacticName": "__myl_Topk_0x48810c54f8c467e4aa78ff926454bd1c",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/TopK_1]"
+},{
+  "Name": "__myl_CastReshDivGathReshSlicCastReplGathMulNeqXorLtAndAddSeleMulSubReshCastConcCast_myl0_228",
+  "LayerType": "kgen",
+  "Inputs": [
+  {
+    "Name": "__myln_k_arg__bb1_287_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_280_myl0",
+    "Dimensions": [-1,8400,4],
+    "Format/Datatype": "Half"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_284_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Int64"
+  },
+  {
+    "Name": "__myln_k_arg__bb1_286_myl0",
+    "Dimensions": [-1,300],
+    "Format/Datatype": "Int32"
+  }],
+  "Outputs": [
+  {
+    "Name": "output0",
+    "Dimensions": [-1,300,6],
+    "Format/Datatype": "Float"
+  }],
+  "TacticName": "__myl_CastReshDivGathReshSlicCastReplGathMulNeqXorLtAndAddSeleMulSubReshCastConcCast_0x82e2f326c8dbae722f6ba75d5e32beb9",
+  "StreamId": 0,
+  "Metadata": "[ONNX Layer: /model.23/Div_1]\u001f[ONNX Layer: /model.23/GatherElements_1]\u001f[ONNX Layer: /model.23/Unsqueeze_20]\u001f[ONNX Layer: /model.23/Expand_7]\u001f[ONNX Layer: /model.23/GatherElements_2]\u001f[ONNX Layer: /model.23/Concat_29]\u001f[ONNX Layer: /model.23/Unsqueeze_18]\u001f[ONNX Layer: /model.23/Unsqueeze_19]\u001f[ONNX Layer: /model.23/Mod]"
+}],
+"Bindings": ["images"
+,"output0"
+]}

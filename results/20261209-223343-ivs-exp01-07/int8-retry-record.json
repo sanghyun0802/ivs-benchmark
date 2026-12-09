@@ -1,0 +1,75 @@
+{
+  "experiment": 3,
+  "reason": "Recover the calibration range after the MinMax buffer reset",
+  "mode": "retry full repeat blocks in crossed order",
+  "predecessor_pid": 31880,
+  "execution_log": "campaign-retry-int8.log",
+  "terminal_states": [
+    {
+      "run_id": "20261209-223343-ivs-exp01-07/exp03/r1-nano-fp16",
+      "experiment": 3,
+      "repeat": 1,
+      "channels": 6,
+      "condition": "nano-fp16",
+      "state": "complete",
+      "log": "exp03/r1-nano-fp16.log",
+      "settings": "exp03/r1-nano-fp16.inputs.json",
+      "updated": "2026-12-10T00:55:21.242128+09:00"
+    },
+    {
+      "run_id": "20261209-223343-ivs-exp01-07/exp03/r1-nano-int8",
+      "experiment": 3,
+      "repeat": 1,
+      "channels": 6,
+      "condition": "nano-int8",
+      "state": "complete",
+      "log": "exp03/r1-nano-int8.log",
+      "settings": "exp03/r1-nano-int8.inputs.json",
+      "updated": "2026-12-10T00:57:00.928991+09:00"
+    },
+    {
+      "run_id": "20261209-223343-ivs-exp01-07/exp03/r2-nano-int8",
+      "experiment": 3,
+      "repeat": 2,
+      "channels": 6,
+      "condition": "nano-int8",
+      "state": "complete",
+      "log": "exp03/r2-nano-int8.log",
+      "settings": "exp03/r2-nano-int8.inputs.json",
+      "updated": "2026-12-10T00:58:20.466230+09:00"
+    },
+    {
+      "run_id": "20261209-223343-ivs-exp01-07/exp03/r2-nano-fp16",
+      "experiment": 3,
+      "repeat": 2,
+      "channels": 6,
+      "condition": "nano-fp16",
+      "state": "complete",
+      "log": "exp03/r2-nano-fp16.log",
+      "settings": "exp03/r2-nano-fp16.inputs.json",
+      "updated": "2026-12-10T00:59:45.789952+09:00"
+    },
+    {
+      "run_id": "20261209-223343-ivs-exp01-07/exp03/r3-nano-fp16",
+      "experiment": 3,
+      "repeat": 3,
+      "channels": 6,
+      "condition": "nano-fp16",
+      "state": "complete",
+      "log": "exp03/r3-nano-fp16.log",
+      "settings": "exp03/r3-nano-fp16.inputs.json",
+      "updated": "2026-12-10T01:01:13.797932+09:00"
+    },
+    {
+      "run_id": "20261209-223343-ivs-exp01-07/exp03/r3-nano-int8",
+      "experiment": 3,
+      "repeat": 3,
+      "channels": 6,
+      "condition": "nano-int8",
+      "state": "complete",
+      "log": "exp03/r3-nano-int8.log",
+      "settings": "exp03/r3-nano-int8.inputs.json",
+      "updated": "2026-12-10T01:02:46.657829+09:00"
+    }
+  ]
+}

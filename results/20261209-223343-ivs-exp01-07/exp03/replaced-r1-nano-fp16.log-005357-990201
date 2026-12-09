@@ -1,0 +1,4 @@
+
+2026-12-09T23:58:03.923575+09:00 ['ivs.campaign', 'worker', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp03\\r1-nano-fp16.inputs.json', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp03\\r1-nano-fp16', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\quality\\truth.json']
+C4/seg: 6 RTSP publishers started
+r1-nano-fp16: 9000/9000 detection, 6 Seg, 301 GPU samples, 60.037 s, errors=[]

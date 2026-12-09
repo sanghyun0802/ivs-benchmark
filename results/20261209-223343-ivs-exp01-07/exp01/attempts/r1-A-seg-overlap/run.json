@@ -1,0 +1,275 @@
+{
+  "arch": "A",
+  "mode": "seg",
+  "functional": false,
+  "channels": 6,
+  "measure_start": 91239.4921743,
+  "measure_end": 91299.5624854,
+  "target_seconds": 60.0,
+  "settings": {
+    "fps": 25,
+    "width": 2048,
+    "height": 1536,
+    "input_size": 640,
+    "confidence": 0.25,
+    "max_det": 300,
+    "queue_size": 8,
+    "batch_wait_ms": 8,
+    "decode_threads": 1,
+    "gpu_sample_ms": 200,
+    "rtsp_port": 8554,
+    "rtsp_buffer_bytes": 262144,
+    "seek_seconds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start_delay_ms": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35
+    ],
+    "warmup_seconds": 8,
+    "measurement_seconds": 60,
+    "repeats": 3,
+    "line": {
+      "x": 0.74,
+      "y_min": 0.015,
+      "y_max": 0.98,
+      "direction": "right",
+      "hysteresis_px": 12
+    }
+  },
+  "frame_count": 1348,
+  "start_ids": [
+    200,
+    225,
+    250,
+    275,
+    300,
+    325
+  ],
+  "end_ids": [
+    1700,
+    1725,
+    1750,
+    1775,
+    1800,
+    1825
+  ],
+  "receiver_first": [
+    [
+      25,
+      91232.4924012
+    ],
+    [
+      50,
+      91232.509037
+    ],
+    [
+      75,
+      91232.5423304
+    ],
+    [
+      100,
+      91232.5266462
+    ],
+    [
+      125,
+      91232.5448181
+    ],
+    [
+      150,
+      91232.5595713
+    ]
+  ],
+  "receiver_last": [
+    [
+      1702,
+      91299.5628498
+    ],
+    [
+      1726,
+      91299.544495
+    ],
+    [
+      1751,
+      91299.5599552
+    ],
+    [
+      1776,
+      91299.5593489
+    ],
+    [
+      1800,
+      91299.5464497
+    ],
+    [
+      1825,
+      91299.5624854
+    ]
+  ],
+  "window_first": [
+    [
+      200,
+      91239.4921743
+    ],
+    [
+      225,
+      91239.5049938
+    ],
+    [
+      250,
+      91239.5352626
+    ],
+    [
+      275,
+      91239.5328882
+    ],
+    [
+      300,
+      91239.5495588
+    ],
+    [
+      325,
+      91239.5651618
+    ]
+  ],
+  "window_end": [
+    [
+      1700,
+      91299.4894117
+    ],
+    [
+      1725,
+      91299.5019499
+    ],
+    [
+      1750,
+      91299.5321899
+    ],
+    [
+      1775,
+      91299.5319866
+    ],
+    [
+      1800,
+      91299.5464497
+    ],
+    [
+      1825,
+      91299.5624854
+    ]
+  ],
+  "receiver_info": {
+    "2": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "0/0",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "1": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "0": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "3": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "4": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    },
+    "5": {
+      "decoder": "h264",
+      "mode": "CPU",
+      "time_base": "1/90000",
+      "reported_rate": "25/1",
+      "width": 2048,
+      "height": 1536,
+      "decode_threads": 1,
+      "rtsp_transport": "tcp"
+    }
+  },
+  "errors": [],
+  "publisher_launch_stagger_ms": [
+    0.0,
+    10.55409999389667,
+    24.373999985982664,
+    40.45109999424312,
+    56.520199999795295,
+    73.69149998703506
+  ],
+  "detect_engines": 6,
+  "seg_engines": 6,
+  "detect_streams": [
+    2086426905392,
+    2086426907104,
+    2086426906528,
+    2086426907744,
+    2086426908000,
+    2086426907920
+  ],
+  "seg_streams": [
+    2086426907888,
+    2086426907632,
+    2086426908128,
+    2086426907136,
+    2086426907328,
+    2086426907504
+  ],
+  "detect_activation_bytes": [
+    60620800,
+    60620800,
+    60620800,
+    60620800,
+    60620800,
+    60620800
+  ],
+  "seg_activation_bytes": [
+    15566848,
+    15566848,
+    15566848,
+    15566848,
+    15566848,
+    15566848
+  ]
+}

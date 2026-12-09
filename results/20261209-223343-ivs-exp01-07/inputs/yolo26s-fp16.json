@@ -1,0 +1,37 @@
+{
+  "engine_sha256": "521c3f5d3254a5c5b8ba51b647f339cd9c38a0df0870fa0ffd5620a90d81260d",
+  "checkpoint_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+  "onnx_sha256": "cb3328d2fc1bd61e552a20700088a357d986cce5197cd8fcd8774adfe89c4156",
+  "precision": "FP16 enabled, TF32 disabled",
+  "output_shapes_by_batch": {
+    "1": {
+      "output0": [
+        1,
+        300,
+        6
+      ]
+    },
+    "2": {
+      "output0": [
+        2,
+        300,
+        6
+      ]
+    },
+    "3": {
+      "output0": [
+        3,
+        300,
+        6
+      ]
+    },
+    "4": {
+      "output0": [
+        4,
+        300,
+        6
+      ]
+    }
+  },
+  "inspector_int8_format_mentions": 0
+}

@@ -1,0 +1,4 @@
+
+2026-12-10T00:12:47.671294+09:00 ['ivs.campaign', 'worker', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp05\\r2-stride-3.inputs.json', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp05\\r2-stride-3', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\quality\\truth.json']
+C4/seg: 6 RTSP publishers started
+r2-stride-3: 3000/9000 detection, 6 Seg, 300 GPU samples, 60.000 s, errors=[]

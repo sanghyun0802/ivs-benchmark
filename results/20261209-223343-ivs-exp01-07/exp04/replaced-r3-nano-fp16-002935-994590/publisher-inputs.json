@@ -1,0 +1,26 @@
+{
+  "cam01": {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\rtsp-2048x1536-25fps.mp4",
+    "sha256": "b0aa45e15ee1bd1ef75ea6e75b5aef00bf3b48208fd717b62bbb522163327cdc"
+  },
+  "cam02": {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-1s-b0aa45e15ee1.mp4",
+    "sha256": "332c701b5ec2e9025e42ec9a25e34741f0c7d06762550aeb4d4c233469f4c5b0"
+  },
+  "cam03": {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-2s-b0aa45e15ee1.mp4",
+    "sha256": "b4d2707d2d4b7d35bfee3e971bd11191fe2bf8cbfd309309c5dadf9ba89cb34d"
+  },
+  "cam04": {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-3s-b0aa45e15ee1.mp4",
+    "sha256": "8050bc6eaafce0591c5a64ca6500823fad16d335fcbadb35631a933193ed693d"
+  },
+  "cam05": {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-4s-b0aa45e15ee1.mp4",
+    "sha256": "3d41f7947c4c5cfaa66ddb81ebc9619d31b250b5f3ed9042309f14b16c7d7d31"
+  },
+  "cam06": {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\.runtime\\phase-5s-b0aa45e15ee1.mp4",
+    "sha256": "9e1d4ac9326376006cb5d85febe607e86c891dd9ec4f8e8c59b930109ac046c7"
+  }
+}

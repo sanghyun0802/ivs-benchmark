@@ -1,0 +1,4 @@
+B/detect: 6 RTSP publishers started
+r1-B-detect: 9000/9000 detection, 0 Seg, 300 GPU samples, 60.080 s, errors=[]
+
+2026-12-09T01:08:33.688595 ['realtime', 'B', 'detect', '--seconds', '60']

@@ -1,0 +1,4 @@
+
+2026-12-09T23:35:29.086020+09:00 ['ivs.campaign', 'worker', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp07\\r2-cpu-10ch.inputs.json', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp07\\r2-cpu-10ch', 'C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\quality\\truth.json']
+C4/detect: 10 RTSP publishers started
+r2-cpu-10ch: 14998/15000 detection, 0 Seg, 300 GPU samples, 60.068 s, errors=[]

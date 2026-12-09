@@ -1,0 +1,213 @@
+2026/12/09 01:11:03 INF MediaMTX v1.22.1, windows, amd64
+2026/12/09 01:11:03 INF configuration loaded from C:\Users\skdud\OneDrive\문서\_Code\002_ivs-benchmark\.runtime\mediamtx.yml
+2026/12/09 01:11:03 INF [RTSP] started with listeners on 127.0.0.1:8554 (TCP/RTSP)
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49804] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49807] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49807] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49806] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49805] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49808] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49809] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49808] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49809] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49804] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49805] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49806] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49811] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49813] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49812] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49811] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49812] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49814] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49816] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49815] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49815] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49813] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49814] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49816] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49817] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49818] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49818] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49819] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49820] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49817] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49821] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49822] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49821] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49822] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49819] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49820] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49823] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49823] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49824] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49826] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49825] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49827] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49828] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49829] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49824] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49829] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49826] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49825] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49827] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49828] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49830] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49831] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49832] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49833] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49834] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49835] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49832] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49831] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49834] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49830] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49835] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49833] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49836] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49837] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49838] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49836] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49839] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49839] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49838] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49840] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49841] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49842] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49843] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49841] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49840] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49843] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49844] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49842] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49837] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49844] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49845] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49846] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49847] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49846] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49848] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49848] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49849] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49847] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49845] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49849] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49850] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49851] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49851] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49850] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49852] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49853] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49854] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49855] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49855] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49854] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49853] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49852] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49810] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49810] closed: EOF
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49856] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49857] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49858] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49857] closed: no stream is available on path 'cam01'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49856] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49859] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49860] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49861] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49861] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49862] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49858] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [session 70ccf565] created by 127.0.0.1:49862
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49860] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49859] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [path cam01] stream is available and online, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [session 70ccf565] is publishing to path 'cam01'
+2026/12/09 01:11:04 INF [path cam01] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49864] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49863] opened
+2026/12/09 01:11:04 INF [RTSP] [session a452d5f9] created by 127.0.0.1:49864
+2026/12/09 01:11:04 INF [RTSP] [session a452d5f9] is reading from path 'cam01', with TCP, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49865] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49866] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49866] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49863] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49865] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49867] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49868] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49868] closed: no stream is available on path 'cam02'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49867] closed: no stream is available on path 'cam03'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49869] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49869] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49870] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49871] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49870] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49871] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49872] opened
+2026/12/09 01:11:04 INF [RTSP] [session f46e92ee] created by 127.0.0.1:49872
+2026/12/09 01:11:04 INF [path cam02] stream is available and online, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [session f46e92ee] is publishing to path 'cam02'
+2026/12/09 01:11:04 INF [path cam02] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49873] opened
+2026/12/09 01:11:04 INF [RTSP] [session 33689a52] created by 127.0.0.1:49873
+2026/12/09 01:11:04 INF [RTSP] [session 33689a52] is reading from path 'cam02', with TCP, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49874] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49875] opened
+2026/12/09 01:11:04 INF [RTSP] [session 5108720f] created by 127.0.0.1:49874
+2026/12/09 01:11:04 INF [path cam03] stream is available and online, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [session 5108720f] is publishing to path 'cam03'
+2026/12/09 01:11:04 INF [path cam03] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49876] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49877] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49877] closed: no stream is available on path 'cam04'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49878] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49879] opened
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49879] closed: no stream is available on path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [session 1a9842a2] created by 127.0.0.1:49876
+2026/12/09 01:11:04 INF [path cam04] stream is available and online, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [session 1a9842a2] is publishing to path 'cam04'
+2026/12/09 01:11:04 INF [path cam04] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:11:04 INF [RTSP] [session b6bab02d] created by 127.0.0.1:49875
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49880] opened
+2026/12/09 01:11:04 INF [RTSP] [session b6bab02d] is reading from path 'cam03', with TCP, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49878] closed: no stream is available on path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [session b161d2c7] created by 127.0.0.1:49880
+2026/12/09 01:11:04 INF [path cam05] stream is available and online, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [session b161d2c7] is publishing to path 'cam05'
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49881] opened
+2026/12/09 01:11:04 INF [path cam05] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49882] opened
+2026/12/09 01:11:04 INF [RTSP] [session b4564ed0] created by 127.0.0.1:49881
+2026/12/09 01:11:04 INF [RTSP] [session 1af380f1] created by 127.0.0.1:49882
+2026/12/09 01:11:04 INF [path cam06] stream is available and online, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [session b4564ed0] is publishing to path 'cam06'
+2026/12/09 01:11:04 INF [RTSP] [session 1af380f1] is reading from path 'cam04', with TCP, 1 track (H264)
+2026/12/09 01:11:04 INF [path cam06] RTP packets are too big (1472 > 1452), remuxing them into smaller ones
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49883] opened
+2026/12/09 01:11:04 INF [RTSP] [session b300398e] created by 127.0.0.1:49883
+2026/12/09 01:11:04 INF [RTSP] [session b300398e] is reading from path 'cam05', with TCP, 1 track (H264)
+2026/12/09 01:11:04 INF [RTSP] [conn 127.0.0.1:49884] opened
+2026/12/09 01:11:04 INF [RTSP] [session 0624a50a] created by 127.0.0.1:49884
+2026/12/09 01:11:04 INF [RTSP] [session 0624a50a] is reading from path 'cam06', with TCP, 1 track (H264)
+2026/12/09 01:12:12 INF [RTSP] [session 1af380f1] destroyed: torn down by 127.0.0.1:49882
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49882] closed: read tcp 127.0.0.1:8554->127.0.0.1:49882: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session 33689a52] destroyed: torn down by 127.0.0.1:49873
+2026/12/09 01:12:12 INF [RTSP] [session a452d5f9] destroyed: torn down by 127.0.0.1:49864
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49873] closed: read tcp 127.0.0.1:8554->127.0.0.1:49873: wsarecv: An established connection was aborted by the software in your host machine.
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49864] closed: read tcp 127.0.0.1:8554->127.0.0.1:49864: wsarecv: An established connection was aborted by the software in your host machine.
+2026/12/09 01:12:12 INF [RTSP] [session b300398e] destroyed: torn down by 127.0.0.1:49883
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49883] closed: read tcp 127.0.0.1:8554->127.0.0.1:49883: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session b6bab02d] destroyed: torn down by 127.0.0.1:49875
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49875] closed: read tcp 127.0.0.1:8554->127.0.0.1:49875: wsarecv: An established connection was aborted by the software in your host machine.
+2026/12/09 01:12:12 INF [RTSP] [session 0624a50a] destroyed: torn down by 127.0.0.1:49884
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49884] closed: read tcp 127.0.0.1:8554->127.0.0.1:49884: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49881] closed: read tcp 127.0.0.1:8554->127.0.0.1:49881: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session b4564ed0] destroyed: not in use
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49880] closed: read tcp 127.0.0.1:8554->127.0.0.1:49880: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session b161d2c7] destroyed: not in use
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49876] closed: read tcp 127.0.0.1:8554->127.0.0.1:49876: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session 1a9842a2] destroyed: not in use
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49874] closed: read tcp 127.0.0.1:8554->127.0.0.1:49874: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session 5108720f] destroyed: not in use
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49872] closed: read tcp 127.0.0.1:8554->127.0.0.1:49872: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session f46e92ee] destroyed: not in use
+2026/12/09 01:12:12 INF [RTSP] [conn 127.0.0.1:49862] closed: read tcp 127.0.0.1:8554->127.0.0.1:49862: wsarecv: An existing connection was forcibly closed by the remote host.
+2026/12/09 01:12:12 INF [RTSP] [session 70ccf565] destroyed: not in use

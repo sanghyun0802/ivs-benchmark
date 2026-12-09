@@ -1,0 +1,107 @@
+{
+  "settings": {
+    "fps": 25,
+    "width": 2048,
+    "height": 1536,
+    "input_size": 640,
+    "confidence": 0.25,
+    "max_det": 300,
+    "queue_size": 8,
+    "batch_wait_ms": 8,
+    "decode_threads": 1,
+    "gpu_sample_ms": 200,
+    "rtsp_port": 8554,
+    "rtsp_buffer_bytes": 262144,
+    "seek_seconds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start_delay_ms": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35
+    ],
+    "warmup_seconds": 8,
+    "measurement_seconds": 60,
+    "repeats": 3,
+    "line": {
+      "x": 0.74,
+      "y_min": 0.015,
+      "y_max": 0.98,
+      "direction": "right",
+      "hysteresis_px": 12
+    },
+    "detect_stride": 1,
+    "packet_metrics": false,
+    "detach_seg": false,
+    "ipc": false,
+    "decode_path": "cpu"
+  },
+  "assets": {
+    "source": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\source\\person-bicycle-car-detection.mp4",
+      "sha256": "452b11b7e0efbd019f1d9570d0c790e90416ad4ad29eec6003872d08443140ef"
+    },
+    "video": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\rtsp-2048x1536-25fps.mp4",
+      "sha256": "b0aa45e15ee1bd1ef75ea6e75b5aef00bf3b48208fd717b62bbb522163327cdc"
+    },
+    "video_info": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\video.json",
+      "sha256": "2b0690d8ff4286ad03aadd581c3b2649c59f0c622802403e127c9cbb05ea8639"
+    },
+    "detect_engine": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n.engine",
+      "sha256": "174899bc3362bb03cdfb4017add15e212e07fc99f14d052367d83b248787fcd7"
+    },
+    "detect_weights": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n.pt",
+      "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+    },
+    "environment": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp01\\environment.json",
+      "sha256": "d9381d833ca31ec025f25e7af050f3d1f7c0fa5551778cc0b27bba4e87320055"
+    },
+    "seg_engine": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n-seg.engine",
+      "sha256": "ed5602cbcba86dc105a490062f50c300cdac903778a1c5c38494d0480606d1ff"
+    },
+    "seg_weights": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n-seg.pt",
+      "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f"
+    },
+    "baseline": {
+      "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\results\\20261209-223343-ivs-exp01-07\\exp01\\baseline\\events.json",
+      "sha256": "56f5912f0e0148bcd39127dfb48799355a6da9611290bf2369663f8b9dc052b6"
+    }
+  },
+  "condition": {
+    "name": "nano-fp16",
+    "wait_ms": 8,
+    "variant": "nano-fp16",
+    "stride": 1,
+    "width": 2048,
+    "channels": 6,
+    "decode_path": "cpu"
+  },
+  "experiment": 3,
+  "seconds": 60,
+  "code_sha256": {
+    "campaign.py": "21937fea67a6b32829b01990bcda8ee459cd9aa38aa669facc95856ae9a460e0",
+    "runner.py": "6562ff46151eee841ea14be21b11dfa38fe10b7d6ab80b58f684df55896aaef8",
+    "decode_ipc.py": "da850be1443624b99caea88cfe6523a2a993df1acb8e7c37f58ee361d9eb3618",
+    "rtsp.py": "1835bf1765bf98b13df6b32b2f525e2a937bac08f2b33ddb12c52eed0af10c23",
+    "model.py": "9458307c4dca688e4d2620c068579b6562ba2633216c0f58cc6e873bf4486380",
+    "video.py": "57b35cac6a6832e42cbf6473b2e0ea4a28e94d807b9d2ebbfcac27f4ef328af6",
+    "tracking.py": "71f46775521f6441bac9f1a11b358d0272a826b70a1d11c778cca840327a6907",
+    "variants.py": "d5cd85e6d81f8cf8dbaac1ea1063fd547b91c0b350d3f488a9c94850d6f5c000",
+    "common.py": "ce9f2c52e3b439e93ac19d234a85672fd4b98ed3eb24b99d91d1423ab23e8908"
+  }
+}

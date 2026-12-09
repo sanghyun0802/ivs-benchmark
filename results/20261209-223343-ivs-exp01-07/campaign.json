@@ -1,0 +1,58 @@
+{
+  "run_id": "20261209-223343-ivs-exp01-07",
+  "settings": {
+    "fps": 25,
+    "width": 2048,
+    "height": 1536,
+    "input_size": 640,
+    "confidence": 0.25,
+    "max_det": 300,
+    "queue_size": 8,
+    "batch_wait_ms": 8,
+    "decode_threads": 1,
+    "gpu_sample_ms": 200,
+    "rtsp_port": 8554,
+    "rtsp_buffer_bytes": 262144,
+    "seek_seconds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start_delay_ms": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35
+    ],
+    "warmup_seconds": 8,
+    "measurement_seconds": 60,
+    "repeats": 3,
+    "line": {
+      "x": 0.74,
+      "y_min": 0.015,
+      "y_max": 0.98,
+      "direction": "right",
+      "hysteresis_px": 12
+    }
+  },
+  "seconds": 60,
+  "truth_sha256": "7b483a67411dfc58c37c7f5080b806568f086a4c96adf695c34a163023693be2",
+  "plan_sha256": "7426ba88b5908d7d0424a6c57d8b2452b1931fc7d106e098d3b6c2681787e6bc",
+  "environment": "exp01/environment.json",
+  "initial_code_sha256": {
+    "campaign.py": "ab3bacdff1a6a515231b29a9c04ee13429a6648a9a9e26ae3a6cc323323a921b",
+    "runner.py": "549028abf19239ee87bb14fc4b2e688aa1852f5227fa2083f94d8171a07fbee4",
+    "decode_ipc.py": "da850be1443624b99caea88cfe6523a2a993df1acb8e7c37f58ee361d9eb3618",
+    "rtsp.py": "5602d02809856cbfe2dcb2e7176f15721aef9666a0b260f23401cbddc6d0d2cb",
+    "model.py": "09dea158dadc57c91a6703e03f31075315dff2e2579b0d59719bbb9ff777e81b",
+    "video.py": "57b35cac6a6832e42cbf6473b2e0ea4a28e94d807b9d2ebbfcac27f4ef328af6",
+    "tracking.py": "71f46775521f6441bac9f1a11b358d0272a826b70a1d11c778cca840327a6907",
+    "variants.py": "e372399b1ba118888c29896c8c436dfa5f9483db922458c700be5f9bb608ee3e",
+    "common.py": "ce9f2c52e3b439e93ac19d234a85672fd4b98ed3eb24b99d91d1423ab23e8908"
+  }
+}

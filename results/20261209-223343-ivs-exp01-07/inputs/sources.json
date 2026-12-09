@@ -1,0 +1,56 @@
+[
+  {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\source\\person-bicycle-car-detection.mp4",
+    "source": "https://github.com/intel-iot-devkit/sample-videos/blob/master/person-bicycle-car-detection.mp4",
+    "sha256": "452b11b7e0efbd019f1d9570d0c790e90416ad4ad29eec6003872d08443140ef",
+    "matched_existing_asset_manifest": true
+  },
+  {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\rtsp-2048x1536-25fps.mp4",
+    "source": "assets/video.json",
+    "sha256": "b0aa45e15ee1bd1ef75ea6e75b5aef00bf3b48208fd717b62bbb522163327cdc",
+    "matched_existing_asset_manifest": true
+  },
+  {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n.engine",
+    "source": "assets/models/verification.json",
+    "sha256": "174899bc3362bb03cdfb4017add15e212e07fc99f14d052367d83b248787fcd7",
+    "matched_existing_asset_manifest": true
+  },
+  {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n.pt",
+    "source": "assets/models/verification.json",
+    "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+    "matched_existing_asset_manifest": true
+  },
+  {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n-seg.engine",
+    "source": "assets/models/verification.json",
+    "sha256": "ed5602cbcba86dc105a490062f50c300cdac903778a1c5c38494d0480606d1ff",
+    "matched_existing_asset_manifest": true
+  },
+  {
+    "path": "C:\\Users\\skdud\\OneDrive\\문서\\_Code\\002_ivs-benchmark\\assets\\models\\yolo26n-seg.pt",
+    "source": "assets/models/verification.json",
+    "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+    "matched_existing_asset_manifest": true
+  },
+  {
+    "path": "results\\20261209-223343-ivs-exp01-07\\inputs\\people-detection.mp4",
+    "source": "https://github.com/intel-iot-devkit/sample-videos/blob/master/people-detection.mp4",
+    "sha256": "18ffe8672d741e3e29c9d891d22c59d453720b086c25b35c88b393d55f92f693",
+    "matched_existing_asset_manifest": null
+  },
+  {
+    "path": "results\\20261209-223343-ivs-exp01-07\\inputs\\one-by-one-person-detection.mp4",
+    "source": "https://github.com/intel-iot-devkit/sample-videos/blob/master/one-by-one-person-detection.mp4",
+    "sha256": "a5964aa259099a482a8b360ffc2c57b5a30f84d5919236a4dad01f8e929ac07c",
+    "matched_existing_asset_manifest": null
+  },
+  {
+    "path": "results\\20261209-223343-ivs-exp01-07\\inputs\\yolo26s.pt",
+    "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+    "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+    "matched_existing_asset_manifest": null
+  }
+]

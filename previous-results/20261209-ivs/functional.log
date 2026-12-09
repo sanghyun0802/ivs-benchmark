@@ -1,0 +1,12 @@
+A/seg: 1 RTSP publishers started
+functional: 775/800 detection, 0 Seg, 160 GPU samples, 32.000 s, errors=[]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\skdud\OneDrive\문서\_Code\002_ivs-benchmark\ivs\__main__.py", line 178, in <module>
+    main()
+  File "C:\Users\skdud\OneDrive\문서\_Code\002_ivs-benchmark\ivs\__main__.py", line 139, in main
+    raise RuntimeError("Functional verification did not produce a nonempty event mask")
+RuntimeError: Functional verification did not produce a nonempty event mask
+
+2026-12-09T01:00:58.732012 ['verify']

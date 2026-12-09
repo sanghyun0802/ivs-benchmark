@@ -1,0 +1,162 @@
+{
+  "seconds": 60.0,
+  "start_ids": [
+    200,
+    225,
+    250,
+    275,
+    300,
+    325
+  ],
+  "frame_count": 1348,
+  "video_sha256": "b0aa45e15ee1bd1ef75ea6e75b5aef00bf3b48208fd717b62bbb522163327cdc",
+  "settings": {
+    "fps": 25,
+    "width": 2048,
+    "height": 1536,
+    "input_size": 640,
+    "confidence": 0.25,
+    "max_det": 300,
+    "queue_size": 8,
+    "batch_wait_ms": 8,
+    "decode_threads": 1,
+    "gpu_sample_ms": 200,
+    "rtsp_port": 8554,
+    "rtsp_buffer_bytes": 262144,
+    "seek_seconds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start_delay_ms": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35
+    ],
+    "warmup_seconds": 8,
+    "measurement_seconds": 60,
+    "repeats": 3,
+    "line": {
+      "x": 0.74,
+      "y_min": 0.015,
+      "y_max": 0.98,
+      "direction": "right",
+      "hysteresis_px": 12
+    }
+  },
+  "events": [
+    {
+      "camera": "cam01",
+      "absolute": 1419,
+      "source": 71,
+      "loop": 1,
+      "tracks": [
+        {
+          "track": 23,
+          "class": 0,
+          "x": 474.125,
+          "y": 437.5,
+          "near_frames_so_far": 16
+        }
+      ]
+    },
+    {
+      "camera": "cam02",
+      "absolute": 1419,
+      "source": 71,
+      "loop": 1,
+      "tracks": [
+        {
+          "track": 23,
+          "class": 0,
+          "x": 474.125,
+          "y": 437.5,
+          "near_frames_so_far": 16
+        }
+      ]
+    },
+    {
+      "camera": "cam03",
+      "absolute": 1419,
+      "source": 71,
+      "loop": 1,
+      "tracks": [
+        {
+          "track": 23,
+          "class": 0,
+          "x": 474.125,
+          "y": 437.5,
+          "near_frames_so_far": 16
+        }
+      ]
+    },
+    {
+      "camera": "cam04",
+      "absolute": 1419,
+      "source": 71,
+      "loop": 1,
+      "tracks": [
+        {
+          "track": 22,
+          "class": 0,
+          "x": 474.125,
+          "y": 437.5,
+          "near_frames_so_far": 16
+        }
+      ]
+    },
+    {
+      "camera": "cam05",
+      "absolute": 1419,
+      "source": 71,
+      "loop": 1,
+      "tracks": [
+        {
+          "track": 22,
+          "class": 0,
+          "x": 474.125,
+          "y": 437.5,
+          "near_frames_so_far": 16
+        }
+      ]
+    },
+    {
+      "camera": "cam06",
+      "absolute": 1419,
+      "source": 71,
+      "loop": 1,
+      "tracks": [
+        {
+          "track": 22,
+          "class": 0,
+          "x": 474.125,
+          "y": 437.5,
+          "near_frames_so_far": 16
+        }
+      ]
+    }
+  ],
+  "identity_gap_check": {
+    "observed": [
+      1344,
+      1345,
+      1347,
+      1350,
+      1351
+    ],
+    "assigned": [
+      1344,
+      1345,
+      1347,
+      1350,
+      1351
+    ],
+    "mismatched_pts_rejected": true
+  }
+}

@@ -1,0 +1,4 @@
+C4/detect: 6 RTSP publishers started
+r2-C4-detect: 9000/9000 detection, 0 Seg, 300 GPU samples, 60.086 s, errors=[]
+
+2026-12-09T01:22:04.420683 ['realtime', 'C4', 'detect', '--seconds', '60']

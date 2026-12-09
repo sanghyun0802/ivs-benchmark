@@ -1,5 +1,6 @@
 import json
 import math
+import os
 import subprocess
 
 from .common import ROOT, RUNTIME, SOURCE, VIDEO, VIDEO_INFO, config, local_tool, read_json, sha256, write_json
@@ -21,14 +22,16 @@ def probe(path, count=False):
     return json.loads(output)
 
 
-def marker_filter():
+def marker_filter(divisor=1):
     filters = []
+    cell_size = CELL // divisor
+    x_start, y_start = MARKER_X // divisor, MARKER_Y // divisor
     for row in range(2):
-        y = MARKER_Y + row * MARKER_ROW
-        filters.append(f"drawbox=x={MARKER_X}:y={y}:w={MARKER_CELLS*CELL}:h={CELL}:c=black:t=fill")
+        y = y_start + row * (MARKER_ROW // divisor)
+        filters.append(f"drawbox=x={x_start}:y={y}:w={MARKER_CELLS*cell_size}:h={cell_size}:c=black:t=fill")
         for cell in range(MARKER_CELLS):
-            x = MARKER_X + cell * CELL
-            box = f"drawbox=x={x}:y={y}:w={CELL}:h={CELL}:c=white:t=fill"
+            x = x_start + cell * cell_size
+            box = f"drawbox=x={x}:y={y}:w={cell_size}:h={cell_size}:c=white:t=fill"
             if cell in (0, MARKER_CELLS - 1):
                 if cell == (0 if row == 0 else MARKER_CELLS - 1):
                     filters.append(box)
@@ -88,10 +91,11 @@ def prepare():
     print(f"Video: {stream['width']}x{stream['height']} {stream['avg_frame_rate']} -> {width}x{height} @ {fps}, {frames} frames")
 
 
-def publisher_input(seek_seconds, fps):
+def publisher_input(seek_seconds, fps, input_path=VIDEO, video=None):
     if seek_seconds == 0:
-        return VIDEO
-    video = read_json(VIDEO_INFO)
+        return input_path
+    if video is None:
+        video = read_json(VIDEO_INFO)
     duration = video["frames"] / fps
     if not 0 < seek_seconds < duration or seek_seconds != int(seek_seconds):
         raise ValueError("Publisher seek must point to a whole-second keyframe within the clip")
@@ -102,7 +106,8 @@ def publisher_input(seek_seconds, fps):
         return output
     playlist = stem.with_suffix(".ffconcat")
     # Relative pathname is resolved from the playlist in .runtime.
-    file = f"file '../assets/{VIDEO.name}'\n"
+    relative = os.path.relpath(input_path, RUNTIME).replace(os.sep, "/").replace("'", "'\\''")
+    file = f"file '{relative}'\n"
     playlist.write_text(
         "ffconcat version 1.0\n" + file +
         f"inpoint {seek_seconds}\noutpoint {duration:.6f}\nduration {duration-seek_seconds:.6f}\n" + file +
@@ -121,16 +126,81 @@ def publisher_input(seek_seconds, fps):
     return output
 
 
-def source_index(frame):
+def source_index(frame, divisor=1):
     plane = frame.planes[0]
     raw = memoryview(plane)
     rows = []
+    cell_size = CELL // divisor
     for row in range(2):
-        start = (MARKER_Y + row * MARKER_ROW + CELL // 2) * plane.line_size + MARKER_X + CELL // 2
-        samples = [raw[start + column * CELL] for column in range(MARKER_CELLS)]
+        y = (MARKER_Y + row * MARKER_ROW) // divisor + cell_size // 2
+        start = y * plane.line_size + MARKER_X // divisor + cell_size // 2
+        samples = [raw[start + column * cell_size] for column in range(MARKER_CELLS)]
         if any(70 <= value <= 180 for value in samples):
             raise ValueError(f"Uncertain H.264 marker samples: {samples}")
         rows.append([value > 180 for value in samples])
     if not rows[0][0] or rows[0][-1] or any(a == b for a, b in zip(*rows)):
         raise ValueError(f"Invalid H.264 marker: {rows}")
     return sum(int(bit) << i for i, bit in enumerate(rows[0][1:-1]))
+
+
+def letterbox(image, size):
+    import cv2
+
+    height, width = image.shape[:2]
+    if (height, width) == (size, size):
+        return image
+    ratio = min(size / width, size / height)
+    new_w, new_h = round(width * ratio), round(height * ratio)
+    if (new_h, new_w) != (height, width):
+        image = cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_LINEAR)
+    left, top = (size - new_w) // 2, (size - new_h) // 2
+    return cv2.copyMakeBorder(image, top, size-new_h-top, left, size-new_w-left,
+                              cv2.BORDER_CONSTANT, value=(114, 114, 114))
+
+
+def prepare_frame(frame, size):
+    ratio = min(size / frame.width, size / frame.height)
+    image = frame.to_ndarray(
+        width=round(frame.width * ratio), height=round(frame.height * ratio),
+        format="bgr24", interpolation="BILINEAR",
+    )
+    return letterbox(image, size)
+
+
+def prepare_half_resolution(folder):
+    path = folder / "rtsp-1024x768-25fps.mp4"
+    metadata = folder / "rtsp-1024x768.json"
+    if path.is_file() and metadata.is_file():
+        info = read_json(metadata)
+        if info["encoded_sha256"] != sha256(path):
+            raise ValueError("Reduced-resolution video checksum mismatch")
+        if info.get("marker_divisor") == 2:
+            return path, info
+    standard = read_json(VIDEO_INFO)
+    # Repeat the original encoding recipe with only the content scale and padding halved.
+    args = [
+        local_tool("ffmpeg"), "-hide_banner", "-loglevel", "warning", "-nostdin", "-y",
+        "-i", str(SOURCE), "-map", "0:v:0", "-an", "-vf",
+        ",".join(["fps=25", "scale=1024:576:flags=lanczos", "setsar=1",
+                  "pad=1024:768:0:96:black", *marker_filter(2)]),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-g", "25", "-keyint_min", "25", "-sc_threshold", "0", "-bf", "0",
+        "-movflags", "+faststart", str(path),
+    ]
+    subprocess.run(args, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+    encoded = probe(path, count=True)
+    stream = encoded["streams"][0]
+    if (stream["width"], stream["height"], stream["codec_name"], stream["pix_fmt"],
+        stream["avg_frame_rate"], int(stream["nb_read_frames"])) != (
+            1024, 768, "h264", "yuv420p", "25/1", standard["frames"]):
+        raise ValueError(f"Unexpected reduced-resolution input: {stream}")
+    import av
+
+    with av.open(str(path)) as container:
+        for index, frame in enumerate(container.decode(video=0)):
+            if source_index(frame, 2) != index:
+                raise ValueError(f"Reduced-resolution marker mismatch at frame {index}")
+    info = {**standard, "encoded": encoded, "content_box": [0, 96, 1024, 672], "marker_divisor": 2,
+            "encoded_sha256": sha256(path), "encode_args": args}
+    write_json(metadata, info)
+    return path, info

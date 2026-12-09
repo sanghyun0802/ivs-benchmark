@@ -1,0 +1,30 @@
+﻿{
+    "collected_kst":  "2026-12-09T22:45:22.8310493+09:00",
+    "os":  {
+               "Caption":  "Microsoft Windows 11 Home",
+               "Version":  "10.0.26200",
+               "BuildNumber":  "26200",
+               "TotalVisibleMemorySize":  32917552
+           },
+    "processor":  {
+                      "Name":  "Intel(R) Core(TM) Ultra 7 356H",
+                      "NumberOfCores":  16,
+                      "NumberOfLogicalProcessors":  16
+                  },
+    "video":  [
+                  {
+                      "Name":  "Intel(R) Graphics",
+                      "DriverVersion":  "32.0.101.8622"
+                  },
+                  {
+                      "Name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                      "DriverVersion":  "32.0.15.9174"
+                  }
+              ],
+    "gpu":  "NVIDIA GeForce RTX 5060 Laptop GPU, 591.74, WDDM, 8151 MiB",
+    "power_plan":  "전원 구성표 GUID: ab6534a3-bc02-4c44-94d1-a8535b2eb070  (SAMSUNG MODE)",
+    "battery":  {
+                    "BatteryStatus":  2,
+                    "EstimatedChargeRemaining":  86
+                }
+}

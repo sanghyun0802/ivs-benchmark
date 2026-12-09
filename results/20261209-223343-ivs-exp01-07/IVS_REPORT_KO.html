@@ -1,0 +1,100 @@
+<!doctype html><html lang=ko><meta charset=utf-8><title>IVS 실험 결과 보고서</title><style>body{max-width:920px;margin:45px auto;padding:0 24px;font:16px/1.65 "Malgun Gothic",sans-serif;color:#193546}h2{margin-top:38px;color:#12636a}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #cedbdd;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#eaf4f2}a{color:#12636a}small{color:#446371}svg{max-width:100%}@media print{table,svg{break-inside:avoid}h2{break-after:avoid}}</style><h1>다중 카메라 IVS 실험 결과</h1><p>20261209-223343-ivs-exp01-07 · 실시간 81회 · 무제한 처리량 4회</p><h2>전체 결론</h2><p>6채널에서는 공유 배치 C4와 FP16 nano가 기준 후보이다. 지연을 줄이려면 2~4 ms 대기를, 네트워크 부하를 줄이려면 낮은 송출 해상도를 검토할 수 있다. CPU·NVDEC 모두 시험한 10채널까지 처리해 최대 채널 수의 우열은 결정되지 않았다.</p><p>표는 반복 3회 평균이다. 지연은 카메라별 p95 중 가장 큰 값이다. 실험 1~6은 디코딩 반환부터, 7은 대응 패킷 디코딩 호출 직전부터 탐지 완료까지 측정했다. GPU·CPU는 시스템 전체 사용률이다.</p>
+<h2>1. 카메라 간 배치</h2><p>탐지만 수행하면 A와 C4 모두 전량 완료했다. GPU 사용률은 23.17%에서 16.33%로, 지연은 20.28 ms에서 24.74 ms로 변했다. A는 카메라별 엔진, B는 공유 단건, C2·C4는 최대 2·4장 배치다. Seg 포함 C4에서는 한 반복에서 측정 종료 뒤 탐지가 완료됐다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>A-detect<td>149.88<td>100.00<td>23.17<td>35.86<td>20.28
+<tr><td>A-seg<td>149.92<td>100.00<td>22.60<td>33.69<td>21.83
+<tr><td>B-seg<td>147.36<td>98.32<td>25.63<td>36.99<td>288.98
+<tr><td>B-detect<td>147.96<td>98.74<td>25.71<td>38.60<td>154.92
+<tr><td>C4-detect<td>149.80<td>100.00<td>16.33<td>26.51<td>24.74
+<tr><td>C4-seg<td>149.61<td>99.99<td>16.71<td>27.60<td>24.27
+<tr><td>C2-seg<td>149.80<td>100.00<td>18.66<td>29.88<td>23.76
+<tr><td>C2-detect<td>149.82<td>100.00<td>18.66<td>29.59<td>21.18
+</table>
+<p><small>GPU 사용률 · 막대 옆 숫자는 3회 평균</small></p>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">A-detect</span><span style="width:37.065963824289405% ;height:9px;background:#21777c"></span>23.2%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">A-seg</span><span style="width:36.16711111111112% ;height:9px;background:#21777c"></span>22.6%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">B-seg</span><span style="width:41.010752307124406% ;height:9px;background:#21777c"></span>25.6%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">B-detect</span><span style="width:41.13066666666667% ;height:9px;background:#21777c"></span>25.7%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">C4-detect</span><span style="width:26.133333333333333% ;height:9px;background:#21777c"></span>16.3%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">C4-seg</span><span style="width:26.728174234034697% ;height:9px;background:#21777c"></span>16.7%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">C2-seg</span><span style="width:29.86055370985604% ;height:9px;background:#21777c"></span>18.7%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">C2-detect</span><span style="width:29.854222222222223% ;height:9px;background:#21777c"></span>18.7%</div>
+<a href="tables/exp01.csv">반복별 값과 원자료 경로</a>
+<h2>2. 배치 대기시간</h2><p>0 ms에서 지연이 가장 짧고 8 ms에서 GPU 사용률이 가장 낮았다. 4 ms는 8 ms보다 지연이 6.45 ms 짧고 GPU 사용률은 1.15%p 높았다. 2 ms와 4 ms의 평균 지연 차이는 0.03 ms로 반복 범위가 겹친다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>wait-0ms<td>149.94<td>100.00<td>18.58<td>28.32<td>19.11
+<tr><td>wait-2ms<td>149.44<td>100.00<td>15.56<td>23.15<td>20.54
+<tr><td>wait-4ms<td>149.45<td>100.00<td>15.34<td>23.00<td>20.51
+<tr><td>wait-8ms<td>149.95<td>100.00<td>14.19<td>23.41<td>26.96
+</table>
+<p><small>GPU 사용률 · 막대 옆 숫자는 3회 평균</small></p>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">wait-0ms</span><span style="width:29.73238242894057% ;height:9px;background:#21777c"></span>18.6%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">wait-2ms</span><span style="width:24.88905263157895% ;height:9px;background:#21777c"></span>15.6%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">wait-4ms</span><span style="width:24.538948294829485% ;height:9px;background:#21777c"></span>15.3%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">wait-8ms</span><span style="width:22.702222222222222% ;height:9px;background:#21777c"></span>14.2%</div>
+<a href="tables/exp02.csv">반복별 값과 원자료 경로</a>
+<h2>3. 탐지 정밀도</h2><p>INT8은 최대 VRAM을 26 MiB 줄였으나 GPU 사용률과 지연이 증가했다. 두 조건 모두 수동 기준 이벤트 18회에 매칭됐다. 이번 부하에서는 FP16 유지가 합리적이다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>nano-fp16<td>148.63<td>100.00<td>15.06<td>22.28<td>23.31
+<tr><td>nano-int8<td>149.83<td>100.00<td>16.51<td>22.23<td>24.33
+</table>
+<p><small>GPU 사용률 · 막대 옆 숫자는 3회 평균</small></p>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">nano-fp16</span><span style="width:24.089418331306817% ;height:9px;background:#21777c"></span>15.1%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">nano-int8</span><span style="width:26.419933554817277% ;height:9px;background:#21777c"></span>16.5%</div>
+<a href="tables/exp03.csv">반복별 값과 원자료 경로</a>
+<h2>4. 탐지 모델 크기</h2><p>small의 GPU 사용률은 nano보다 7.00%p 높았다. 둘 다 기준 이벤트 18회에 매칭됐지만 small에서는 허용 시간창 밖 추가 이벤트가 36회 관측됐다. 실제 경보의 적절성은 해당 영상 판독이 필요하다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>nano-fp16<td>149.71<td>100.00<td>14.71<td>22.96<td>23.63
+<tr><td>small-fp16<td>149.58<td>100.00<td>21.71<td>26.43<td>23.82
+</table>
+<p><small>GPU 사용률 · 막대 옆 숫자는 3회 평균</small></p>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">nano-fp16</span><span style="width:23.5352203765227% ;height:9px;background:#21777c"></span>14.7%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">small-fp16</span><span style="width:34.743926172019194% ;height:9px;background:#21777c"></span>21.7%</div>
+<a href="tables/exp04.csv">반복별 값과 원자료 경로</a>
+<h2>5. 탐지 프레임 간격</h2><p>간격 1·2·3의 실제 탐지 FPS는 약 150·75·50이었다. 각 조건에서 예정한 탐지 작업은 모두 완료됐고 기준 이벤트 18회가 매칭됐다. 탐지 횟수를 줄여도 시스템 GPU 사용률이 낮아지지 않았다. 다른 장면에서의 이벤트 보존 여부는 미확인이다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>stride-1<td>149.95<td>100.00<td>14.37<td>25.00<td>25.88
+<tr><td>stride-2<td>74.96<td>100.00<td>24.88<td>23.70<td>33.92
+<tr><td>stride-3<td>49.91<td>100.00<td>17.23<td>18.37<td>30.95
+</table>
+<p><small>GPU 사용률 · 막대 옆 숫자는 3회 평균</small></p>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">stride-1</span><span style="width:22.995555555555555% ;height:9px;background:#21777c"></span>14.4%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">stride-2</span><span style="width:39.80088888888889% ;height:9px;background:#21777c"></span>24.9%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">stride-3</span><span style="width:27.566175128771153% ;height:9px;background:#21777c"></span>17.2%</div>
+<a href="tables/exp05.csv">반복별 값과 원자료 경로</a>
+<h2>6. RTSP 송출 해상도</h2><p>2048×1536에서 1024×768로 낮추자 카메라당 페이로드는 2.69에서 0.86 Mbps로 약 68% 줄었다. 시스템 CPU 평균은 22.70%에서 20.70%로 낮아졌고 지연은 거의 같았다. 모델 입력은 두 조건 모두 640×640이다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>rtsp-2048<td>149.98<td>100.00<td>13.78<td>22.70<td>23.34
+<tr><td>rtsp-1024<td>149.92<td>100.00<td>14.99<td>20.70<td>23.32
+</table>
+<p><small>GPU 사용률 · 막대 옆 숫자는 3회 평균</small></p>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">rtsp-2048</span><span style="width:22.048868217054263% ;height:9px;background:#21777c"></span>13.8%</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:110px">rtsp-1024</span><span style="width:23.981354005167958% ;height:9px;background:#21777c"></span>15.0%</div>
+<a href="tables/exp06.csv">반복별 값과 원자료 경로</a>
+<h2>7. 디코딩 경로와 채널 용량</h2><p>양쪽 모두 공유 호스트 메모리를 거쳤다. 검산한 6·8·10채널에서 수신 누락과 큐·IPC 폐기는 0건이었다. 10채널 최대 VRAM은 CPU 468 MiB, NVDEC 2,040 MiB였다. NVDEC 시작 오류는 재실행 기록에 남아 있다. 제품 제로카피와 최대 운영 대수는 미확인이다.</p><table><tr><th>조건<th>탐지 FPS<th>완료율 %<th>GPU %<th>CPU %<th>지연 ms
+<tr><td>cpu-6ch<td>149.81<td>100.00<td>15.35<td>26.46<td>27.47
+<tr><td>nvdec-6ch<td>149.94<td>100.00<td>21.91<td>24.95<td>30.28
+<tr><td>cpu-8ch<td>199.58<td>100.00<td>19.12<td>28.30<td>27.70
+<tr><td>nvdec-8ch<td>199.74<td>100.00<td>27.93<td>27.38<td>29.13
+<tr><td>cpu-10ch<td>249.91<td>100.00<td>22.59<td>32.29<td>27.47
+<tr><td>nvdec-10ch<td>249.54<td>100.00<td>34.60<td>32.03<td>27.58
+</table>
+<svg viewBox="0 0 620 220" width="620" role="img" aria-label="채널 수에 따른 p95 평균과 최소 최대 범위"><text x="10" y="18">탐지 지연 p95 (ms) · 점은 평균, 세로선은 반복 범위</text>
+<path d="M55 170 H550" stroke="#dce5e5"/><text x="20" y="175">25</text>
+<path d="M55 132 H550" stroke="#dce5e5"/><text x="20" y="137">27</text>
+<path d="M55 94 H550" stroke="#dce5e5"/><text x="20" y="99">29</text>
+<path d="M55 56 H550" stroke="#dce5e5"/><text x="20" y="61">31</text>
+<path d="M86 140.5890449353319 V102.10197997905198" stroke="#146f73" stroke-width="3"/><circle cx="86" cy="123.14685495056136" r="4" fill="#146f73"/>
+<path d="M286 143.51276496847277 V102.17408518248703" stroke="#146f73" stroke-width="3"/><circle cx="286" cy="118.76941339753103" r="4" fill="#146f73"/>
+<path d="M486 146.72148501515045 V106.12608484763769" stroke="#146f73" stroke-width="3"/><circle cx="486" cy="123.02205664847861" r="4" fill="#146f73"/>
+<polyline points="86,123.14685495056136 286,118.76941339753103 486,123.02205664847861" stroke="#146f73" fill="none" stroke-width="2"/>
+<path d="M94 94.50872483532294 V57.198519826779375" stroke="#a95717" stroke-width="3"/><circle cx="94" cy="69.64785820823937" r="4" fill="#a95717"/>
+<path d="M294 96.31847512311651 V85.9126501981519" stroke="#a95717" stroke-width="3"/><circle cx="294" cy="91.55973504753399" r="4" fill="#a95717"/>
+<path d="M494 159.8147650405008 V95.62658980386914" stroke="#a95717" stroke-width="3"/><circle cx="494" cy="120.8901615711996" r="4" fill="#a95717"/>
+<polyline points="94,69.64785820823937 294,91.55973504753399 494,120.8901615711996" stroke="#a95717" fill="none" stroke-width="2"/>
+<text x="65" y="204">6채널</text><text x="265" y="204">8채널</text><text x="465" y="204">10채널</text></svg><p>청록색 CPU · 주황색 NVDEC. 모두 10채널까지 완료율 100%, 폐기 0건.</p>
+<a href="tables/exp07.csv">반복별 값과 원자료 경로</a>
+<h2>실제 SW 적용 판단</h2><p>기준 구성은 C4·FP16·nano로 검토하고 운영 지연 목표에 맞춰 배치 대기시간을 선택한다. 각 변경은 개별 비교했으므로 절감률을 합산할 수 없다. 제품 디코더 전환 여부는 실제 프로세스 간 프레임 전달 및 복사 경로를 확인한 뒤 판단한다.</p><h2>원자료 부록</h2><p>동일 클립의 위상을 달리해 송출했다. 수동 이벤트 매칭 수에는 같은 장면의 채널별·반복별 관측이 포함된다. 실험 5의 완료율 분모는 의도적으로 건너뛴 프레임을 제외한 예정 탐지 수다.</p>
+<a href="INDEX.md">전체 인덱스</a>　
+<a href="METRICS.md">지표 정의</a>　
+<a href="verification.json">검산</a>　
+<a href="metrics.csv">반복별 원자료 경로</a>　
+<a href="exp01-throughput.csv">무제한 처리량</a>　
+<a href="paired-output.csv">출력 비교</a>　
+<a href="event-matches.csv">이벤트 대조</a>　
+<a href="ATTEMPTS.md">재실행</a>　
+<a href="PRODUCT_SCOPE.md">제품 적용 범위</a>　</html>

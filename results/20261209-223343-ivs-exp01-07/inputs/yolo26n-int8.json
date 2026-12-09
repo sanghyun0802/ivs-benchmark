@@ -1,0 +1,827 @@
+{
+  "engine_sha256": "4ddcd7fcc2a03328875286425fb21af9a733d915b2db7a52722495325485ea39",
+  "checkpoint_sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+  "onnx_sha256": "6ff60ab69721d989125d2f095fd6f19a6661094d01a4712d84790f994e9247b4",
+  "precision": "Explicit symmetric INT8 Q/DQ on Conv, FP16 enabled for floating-point operations, TF32 disabled",
+  "output_shapes_by_batch": {
+    "1": {
+      "output0": [
+        1,
+        300,
+        6
+      ]
+    },
+    "2": {
+      "output0": [
+        2,
+        300,
+        6
+      ]
+    },
+    "3": {
+      "output0": [
+        3,
+        300,
+        6
+      ]
+    },
+    "4": {
+      "output0": [
+        4,
+        300,
+        6
+      ]
+    }
+  },
+  "inspector_int8_format_mentions": 479,
+  "fp32_onnx_sha256": "3b661f54d0ced06497591dc0e7aba815a5056f0666058149c3f39ab6b148284a",
+  "quantize_linear_nodes": 194,
+  "calibration_packages": [
+    "onnxruntime==1.32.0",
+    "flatbuffers==25.9.23"
+  ],
+  "calibration_method": "symmetric MinMax",
+  "calibration_preprocess": "4:3 black canvas, RGB 640 letterbox, float32 / 255",
+  "calibration_frames": [
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 0
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 6
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 12
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 18
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 25
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 31
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 37
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 43
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 50
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 56
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 62
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 68
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 75
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 81
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 87
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 93
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 100
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 106
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 112
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 119
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 125
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 131
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 137
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 144
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 150
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 156
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 162
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 169
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 175
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 181
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 187
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 194
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 200
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 206
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 212
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 219
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 225
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 231
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 238
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 244
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 250
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 256
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 263
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 269
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 275
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 281
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 288
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 294
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 300
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 306
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 313
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 319
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 325
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 331
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 338
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 344
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 350
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 357
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 363
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 369
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 375
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 382
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 388
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 394
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 400
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 407
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 413
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 419
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 425
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 432
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 438
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 444
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 450
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 457
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 463
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 469
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 476
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 482
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 488
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 494
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 501
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 507
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 513
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 519
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 526
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 532
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 538
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 544
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 551
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 557
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 563
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 569
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 576
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 582
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 588
+    },
+    {
+      "path": "people-detection.mp4",
+      "source_frame": 595
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 0
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 14
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 29
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 43
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 58
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 73
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 87
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 102
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 117
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 131
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 146
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 161
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 175
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 190
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 205
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 219
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 234
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 249
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 263
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 278
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 293
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 307
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 322
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 337
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 351
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 366
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 381
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 395
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 410
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 425
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 439
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 454
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 469
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 483
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 498
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 513
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 527
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 542
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 557
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 571
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 586
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 601
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 615
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 630
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 645
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 659
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 674
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 689
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 703
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 718
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 733
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 747
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 762
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 777
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 791
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 806
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 821
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 835
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 850
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 865
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 879
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 894
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 909
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 923
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 938
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 953
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 967
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 982
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 997
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1011
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1026
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1041
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1055
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1070
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1085
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1099
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1114
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1129
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1143
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1158
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1173
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1187
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1202
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1217
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1231
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1246
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1261
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1275
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1290
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1305
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1319
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1334
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1349
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1363
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1378
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "source_frame": 1393
+    }
+  ],
+  "calibration": [
+    {
+      "path": "people-detection.mp4",
+      "sha256": "18ffe8672d741e3e29c9d891d22c59d453720b086c25b35c88b393d55f92f693",
+      "source_url": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/people-detection.mp4"
+    },
+    {
+      "path": "one-by-one-person-detection.mp4",
+      "sha256": "a5964aa259099a482a8b360ffc2c57b5a30f84d5919236a4dad01f8e929ac07c",
+      "source_url": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/one-by-one-person-detection.mp4"
+    }
+  ]
+}

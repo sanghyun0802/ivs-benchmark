@@ -1,0 +1,95 @@
+{
+  "source": "yolo26n-int8.layers.json",
+  "source_sha256": "a250225e61df3b44b0435832cf6615a3ddd09b4eb8bdb4449b88ee98e7785e9f",
+  "verified_int8_compute_tactics": 91,
+  "selector": "TensorRT tactic name uses i8i8 and input format is Int8",
+  "examples": [
+    {
+      "Name": "/model.0/conv/Conv_myl0_2",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "__mye146074_138_myl0",
+          "Dimensions": [
+            -1,
+            4,
+            640,
+            640
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_139_myl0",
+          "Dimensions": [
+            -1,
+            32,
+            320,
+            320
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "TacticName": "sm80_xmma_fprop_first_layer_i8i8_i8i32_f32_nhwckrsc_nhwc_tilesize8x16x32x32_stage1_warpsize4x1x1_tensor16x8x16_r3s3_u2v2_aligna4_alignc8"
+    },
+    {
+      "Name": "/model.1/conv/Conv_myl0_4",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/model.1/conv/Conv_output_0_QuantizeLinear_Output.1_140_myl0",
+          "Dimensions": [
+            -1,
+            16,
+            320,
+            320
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_141_myl0",
+          "Dimensions": [
+            -1,
+            32,
+            160,
+            160
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "TacticName": "sm80_xmma_fprop_implicit_gemm_indexed_wo_smem_i8i8_i8i32_f32_nhwckrsc_nhwc_tilesize64x32x64_stage1_warpsize2x1x1_g1_tensor16x8x32_aligna8_alignc4"
+    },
+    {
+      "Name": "/model.2/cv1/conv/Conv_myl0_6",
+      "LayerType": "correlation",
+      "Inputs": [
+        {
+          "Name": "/model.2/cv1/conv/Conv_output_0_QuantizeLinear_Output.1_142_myl0",
+          "Dimensions": [
+            -1,
+            32,
+            160,
+            160
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "Outputs": [
+        {
+          "Name": "__myln_k_arg__bb1_143_myl0",
+          "Dimensions": [
+            -1,
+            32,
+            160,
+            160
+          ],
+          "Format/Datatype": "Int8"
+        }
+      ],
+      "TacticName": "sm86_xmma_fprop_implicit_gemm_i8i8_i8i32_f32_nhwckrsc_nhwc_tilesize256x64x64_stage2_warpsize2x2x1_g1_tensor16x8x32_wo_epi_swizzle_t1r1s1"
+    }
+  ]
+}

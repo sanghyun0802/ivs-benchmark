@@ -1,5 +1,7 @@
 # Windows 다중 카메라 IVS 벤치마크
 
+새 회차의 실험 범위와 결과물은 HANDOFF.md 첫 절을 따른다. `suite`는 실험 1을 실행하고, `ivs.campaign`은 같은 회차의 기준 작업 목록을 읽어 실험 2~7을 실행한다.
+
 프로젝트 루트에서 PowerShell로 실행한다. 준비가 끝난 환경에서 사용하는 명령이다.
 
 **1채널 검증**
@@ -8,13 +10,28 @@
 & .\.venv\Scripts\python.exe -u -m ivs verify
 ```
 
-**전체 벤치마크 실행**
+**실험 1 벤치마크 실행**
 
 ```powershell
 & .\.venv\Scripts\python.exe -u -m ivs suite
 ```
 
 전체 실행은 1채널 검증, A/B/C2/C4 무제한 처리량, 기준 이벤트 생성, 6채널 24회 측정 및 한국어 결과 생성 순서다. 실행 ID와 로그 경로가 콘솔에 표시된다. 같은 실행 폴더를 `suite --output results/<실행 폴더>`로 지정하면 검증된 결과를 재사용하고 나머지를 실행한다. 설정을 변경했다면 새 실행 폴더를 사용한다.
+
+## 실험 1~7 회차 실행
+
+회차 ID를 정하고 회차 폴더에 비교 조건 `PLAN.md`와 수동 기준 `quality/truth.json`을 준비한다. 실험 3의 평가 영상과 분리한 보정용 Intel 클립 `people-detection.mp4` 및 `one-by-one-person-detection.mp4`와 실험 4의 Ultralytics `yolo26s.pt`는 회차의 `inputs/`에 둔다. 재현 경로와 확인 범위는 `PRODUCT_SCOPE.md`, 산식은 `METRICS.md`에 기록한다.
+
+```powershell
+$round = 'results/<새 실행 ID>'
+& .\.venv\Scripts\python.exe -u -m ivs suite --output "$round/exp01"
+& .\.venv\Scripts\python.exe -u -m ivs.campaign run $round
+& .\.venv\Scripts\python.exe -m ivs.campaign_report $round
+```
+
+`ivs.campaign run`은 조건을 교차하며 조건당 3회씩 별도 프로세스에서 실행한다. 특정 실험은 `--experiments 2 6`처럼 선택한다. 재개 시 완료 원자료를 검증하며, 오류 사유를 조치한 뒤 실패한 실행을 다시 시도하려면 `--retry`를 추가한다. `--retry --repeat-blocks`는 실패한 반복에서 기준 조건도 교차 순서에 맞춰 다시 잰다. 서로 다른 실행이 같은 장치와 RTSP 포트를 점유하므로 같은 PC에서는 순차 실행한다. 마지막 집계 명령의 `INDEX.md`에서 전체 비교표와 실험별 집계, 원자료와 로그를 찾을 수 있다.
+
+INT8 보정은 `.runtime/`에 별도로 설치한 고정 버전 ONNX Runtime을 이용해 Q/DQ ONNX를 생성한다. FP16과 INT8의 실시간 추론은 같은 TensorRT 런타임으로 수행한다.
 
 ## 환경을 처음 준비할 때
 
@@ -55,7 +72,7 @@ RTSP 주소는 `rtsp://127.0.0.1:8554/cam01`부터 `cam06`까지다. 변환본�
 
 ## 실행 결과
 
-현재 PC의 24회 실측을 확인할 수 있다. [한국어 결과 요약](results/20261209-ivs-main/RESULTS_KO.md) · [반복별 실측 CSV](results/20261209-ivs-main/realtime-runs.csv) · [1채널 이벤트 프레임](results/20261209-ivs-main/functional/cam01_71.jpg)
+이전 회차의 24회 실측 기록이다. [한국어 결과 요약](previous-results/20261209-ivs-main/RESULTS_KO.md) · [반복별 실측 CSV](previous-results/20261209-ivs-main/realtime-runs.csv) · [1채널 이벤트 프레임](previous-results/20261209-ivs-main/functional/cam01_71.jpg)
 
 - `results/<실행 폴더>/RESULTS_KO.md` 한 파일에 실측 조건, 반복 통계, 출력 확인, 해석을 정리한다.
 - 실행별 `frames.csv`, `batches.csv`, `gpu.csv`, `run.json`은 원시 수신·완료·샘플·배치 값이다. `realtime-cameras.csv`에서 카메라별 실제 수신 속도와 p50/p95/p99를 확인한다.

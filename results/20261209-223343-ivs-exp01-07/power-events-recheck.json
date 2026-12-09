@@ -1,0 +1,22 @@
+﻿[
+    {
+        "TimeCreated":  "\/Date(1796825168246)\/",
+        "Id":  506,
+        "Message":  "The system is entering Modern Standby \r\n\r\nReason: Idle Timeout."
+    },
+    {
+        "TimeCreated":  "\/Date(1796825168245)\/",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 32 to 33.\r\n\r\nReason SessionUnlock \r\n\r\nBootId: 32"
+    },
+    {
+        "TimeCreated":  "\/Date(1796825137855)\/",
+        "Id":  566,
+        "Message":  "The system session has transitioned from 30 to 32.\r\n\r\nReason InputHid \r\n\r\nBootId: 32"
+    },
+    {
+        "TimeCreated":  "\/Date(1796825137854)\/",
+        "Id":  507,
+        "Message":  "The system is exiting Modern Standby \r\n\r\nReason: Input Mouse."
+    }
+]
